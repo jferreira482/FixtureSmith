@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FixtureSmith: fixture personalities for four consoles</title>
+<meta name="description" content="Free app to make and convert lighting fixture personalities for Avolites Titan, grandMA2, grandMA3 and ChamSys MagicQ.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="FixtureSmith"><meta property="og:description" content="Make a fixture once. Save it for four consoles.">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<style>
+:root{color-scheme:dark;--ink:#f5f5f6;--mute:#a2a2a9;--line:#2a2a2e;--amber:#ffb14d;--blue:#8fb0ff}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#000;color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+.w{max-width:1120px;margin:auto;padding:0 20px}html[lang=en] .pt,html[lang=pt-PT] .en{display:none!important}
+header{display:flex;align-items:center;gap:12px;padding:18px 0;font-weight:600;font-size:19px}header img{width:38px}header button{margin-left:auto}
+button,.b{font:600 16px/1.2 inherit;font-family:inherit;color:var(--ink);background:#151517;border:1px solid var(--line);border-radius:10px;padding:13px 20px;text-decoration:none;display:inline-block;cursor:pointer}
+.b.p{background:#fff;color:#000;border-color:#fff}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.06;letter-spacing:-.03em;margin:54px 0 18px;max-width:15ch;text-wrap:balance}
+h2{font-size:30px;line-height:1.2;letter-spacing:-.015em;margin:0 0 14px}p{margin:0 0 14px;max-width:62ch}.lead{font-size:20px;color:#d6d6da}.mute{color:var(--mute);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 12px}.shot{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px}
+section{padding:64px 0 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}ul{padding-left:20px;margin:0}li{margin:8px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:15px}
+.ok{color:#8ee0a6}.mid{color:var(--amber)}.no{color:#ff9a9c}a{color:var(--blue)}footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 46px}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:24px}h1{margin-top:30px}section{padding-top:48px}}
+</style>
+</head>
+<body><div class="w">
+<header><img src="img/icon.svg" alt="">FixtureSmith<button id="lang" lang="pt">Português</button></header>
+<main>
+<h1><span class="en">Make a fixture once. Save it for four consoles.</span><span class="pt">Crie o aparelho uma vez. Guarde-o para quatro consolas.</span></h1>
+<p class="lead"><span class="en">A free app that makes and converts fixture personalities for Avolites Titan, grandMA2, grandMA3 and ChamSys MagicQ. It works without internet.</span><span class="pt">Uma app gratuita que cria e converte personalidades para Avolites Titan, grandMA2, grandMA3 e ChamSys MagicQ. Funciona sem internet.</span></p>
+<div class="row"><a class="b p" data-to="exe" href="#"><span class="en">Download for Windows</span><span class="pt">Descarregar para Windows</span></a><a class="b" href="app/"><span class="en">Open in the browser</span><span class="pt">Abrir no navegador</span></a><a class="b" id="coffee" href="#" hidden><span class="en">Buy me a coffee</span><span class="pt">Pagar um café</span></a></div>
+<p class="mute"><span class="en">Beta. Windows 10 or 11, nothing to install. The file is not signed, so Windows may show a warning.</span><span class="pt">Versão beta. Windows 10 ou 11, sem instalação. O ficheiro não está assinado, por isso o Windows pode mostrar um aviso.</span></p>
+<p style="max-width:none;margin-top:34px"><img class="shot en" src="img/app.png" width="1920" height="1350" alt="Channel map of a 23-channel LED wash, with the colour macro ranges open for editing"><img class="shot pt" src="img/app-pt.png" width="1920" height="1350" alt="Mapa de canais de um wash LED de 23 canais, com as faixas da macro de cor abertas para editar"></p>
+
+<section class="two"><div><h2><span class="en">Start from what you have</span><span class="pt">Comece pelo que tem</span></h2>
+<ul class="en"><li>A template, for common spots, washes, beams and PARs.</li><li>A channel list, typed in English or Portuguese.</li><li>A form, for fixtures with several modes or many pixels.</li><li>A scanned manual, in the Windows app. It gives you a first draft to check against the page.</li></ul>
+<ul class="pt"><li>Um modelo, para os spots, washes, beams e PARs mais comuns.</li><li>Uma lista de canais, escrita em português ou inglês.</li><li>Um formulário, para aparelhos com vários modos ou muitos píxeis.</li><li>Um manual digitalizado, na app de Windows. Dá-lhe um rascunho para comparar com a página.</li></ul></div>
+<div><img class="shot en" src="img/custom.png" width="1350" height="1230" loading="lazy" alt="Form to make a fixture with its modes and instances"><img class="shot pt" src="img/custom-pt.png" width="1350" height="1230" loading="lazy" alt="Formulário para criar um aparelho com os modos e as instâncias"></div></section>
+
+<section class="two"><div><h2><span class="en">Already have it for another console?</span><span class="pt">Já o tem para outra consola?</span></h2>
+<p class="en">Open the .d4, .xml or .gdtf and save it for the desk you are on tonight. Modes, channels, zones, ranges, colours, default and Locate values carry over. Palettes, macros and gobo images do not.</p>
+<p class="pt">Abra o .d4, .xml ou .gdtf e guarde-o para a mesa que vai usar hoje. Passam os modos, os canais, as zonas, as faixas, as cores e os valores de início e de Locate. Não passam paletas, macros nem imagens de gobos.</p></div>
+<div><img class="shot en" src="img/convert.png" width="1350" height="930" loading="lazy" alt="Convert panel, where you choose the file to open"><img class="shot pt" src="img/convert-pt.png" width="1350" height="930" loading="lazy" alt="Painel Converter, onde se escolhe o ficheiro a abrir"></div></section>
+
+<section><h2><span class="en">What has been tested</span><span class="pt">O que já foi testado</span></h2>
+<div class="tw"><table><thead><tr><th><span class="en">Console</span><span class="pt">Consola</span></th><th><span class="en">File</span><span class="pt">Ficheiro</span></th><th><span class="en">Status</span><span class="pt">Estado</span></th></tr></thead><tbody>
+<tr><td>Avolites Titan</td><td>.d4</td><td class="ok"><span class="en">Used on a console with real fixtures</span><span class="pt">Usado numa consola com aparelhos reais</span></td></tr>
+<tr><td>grandMA2</td><td>.xml</td><td class="mid"><span class="en">Checked in onPC only</span><span class="pt">Verificado só no onPC</span></td></tr>
+<tr><td>ChamSys MagicQ</td><td>.gdtf</td><td class="mid"><span class="en">Checked in MagicQ PC only</span><span class="pt">Verificado só no MagicQ PC</span></td></tr>
+<tr><td>grandMA3</td><td>.gdtf</td><td class="no"><span class="en">Not tested yet</span><span class="pt">Ainda não testado</span></td></tr></tbody></table></div>
+<p style="margin-top:18px"><span class="en">Always try a personality with the real fixture before a show, then <a data-to="issues" href="#">tell us how it went</a>.</span><span class="pt">Teste sempre a personalidade com o aparelho real antes de um espetáculo, e depois <a data-to="issues" href="#">conte como correu</a>.</span></p></section>
+</main>
+<footer class="mute"><p><span class="en">Free software under the GPL-3.0 licence, with no warranty. <a data-to="code" href="#">Source code</a></span><span class="pt">Software livre com licença GPL-3.0, sem garantia. <a data-to="code" href="#">Código</a></span></p>
+<p style="margin:0"><span class="en">Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.</span><span class="pt">Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</span></p></footer>
+</div>
+<script>
+const COFFEE=''; // Ko-fi address
+const g=/^([\w-]+)\.github\.io$/.exec(location.hostname),repo=g?'https://github.com/'+g[1]+'/'+location.pathname.split('/')[1]:'..';
+const TO={exe:repo+'/releases/latest/download/FixtureSmith.exe',issues:repo+'/issues/new/choose',code:repo};
+document.querySelectorAll('[data-to]').forEach(a=>a.href=TO[a.dataset.to]);
+if(COFFEE){const c=document.getElementById('coffee');c.href=COFFEE;c.hidden=false}
+const L=document.getElementById('lang'),set=pt=>{document.documentElement.lang=pt?'pt-PT':'en';L.textContent=pt?'English':'Português';L.lang=pt?'en':'pt';document.title=pt?'FixtureSmith: personalidades para quatro consolas':'FixtureSmith: fixture personalities for four consoles'};
+let s;try{s=localStorage.getItem('fixturesmith.lang')}catch(e){}
+set(s?s==='pt':/^pt/i.test(navigator.language));
+L.onclick=()=>{const pt=document.documentElement.lang==='en';set(pt);try{localStorage.setItem('fixturesmith.lang',pt?'pt':'en')}catch(e){}};
+</script>
+</body></html>

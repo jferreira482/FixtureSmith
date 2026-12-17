@@ -1,0 +1,29 @@
+name: I tested it on a console / Testei numa consola
+description: Tell us if a personality worked. Diga se a personalidade funcionou.
+title: "[Test] "
+labels: ["console-test"]
+body:
+  - type: dropdown
+    id: console
+    attributes:
+      label: Console / Consola
+      options: [Avolites Titan, grandMA2, grandMA3, ChamSys MagicQ]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Console model and software version / Modelo e versão, placeholder: "Tiger Touch II, Titan 17" }
+    validations: { required: true }
+  - type: input
+    id: fixture
+    attributes: { label: Fixture and mode / Aparelho e modo }
+    validations: { required: true }
+  - type: dropdown
+    id: real
+    attributes:
+      label: Tested with the real fixture? / Com o aparelho real?
+      options: ["Yes / Sim", "No, software only / Não, só no software"]
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: What worked and what did not / O que funcionou e o que não }
+    validations: { required: true }

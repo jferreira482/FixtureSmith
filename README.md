@@ -1,0 +1,86 @@
+<p align="center"><img src="logo/logo-dark.png" alt="FixtureSmith" width="640"></p>
+
+<p align="center">Make and convert lighting fixture personalities for <b>Avolites Titan</b>, <b>grandMA2</b>, <b>grandMA3</b> and <b>ChamSys MagicQ</b>.<br>Free, offline, in English and Portuguese.</p>
+
+<p align="center"><a href="../../releases/latest"><b>Download for Windows</b></a> · <a href="#português">Português</a></p>
+
+![The channel map and editor](docs/img/app.png)
+
+## What it does
+
+- **Build a fixture** from a template, a channel list, or a form with any number of modes and instances.
+- **Convert** between consoles: open `.d4`, `.xml`, `.xmlp`, `.gdtf` or `.zip` and save for another console. Modes, channels, zones, ranges, colours, default and Locate values carry over. Palettes, macros and gobo images do not.
+- **Save for every console at once**, in one ZIP with a folder per console.
+- **Check for mistakes** before you export: overlapping ranges, missing channels, a Locate value that lands on a reset.
+- **Read a scanned manual** (Windows app only). It runs on your computer, without internet. Treat the result as a first draft and compare every channel with the manual.
+
+## What has been tested
+
+This is a **beta**. Always try a personality with the real fixture before a show.
+
+| Console | File | Status |
+|---|---|---|
+| Avolites Titan | `.d4` | Used on a real console with real fixtures |
+| grandMA2 | `.xml` | Checked in grandMA2 onPC, not on a console with fixtures |
+| ChamSys MagicQ | `.gdtf` | Checked in MagicQ PC 1.9.7.3, not on a console with fixtures |
+| grandMA3 | `.gdtf` | **Not tested yet** |
+
+Tried it on your console? [Tell us how it went](../../issues/new/choose), good or bad.
+
+## Install
+
+1. Download `FixtureSmith.exe` from [Releases](../../releases/latest). There is nothing to install: open it and it runs in an Edge or Chrome window.
+2. The file is not signed, so Windows may show a SmartScreen warning. If you would rather not run it, build it yourself (below).
+
+Needs Windows 10 or 11. The manual reader uses the text reader that comes with Windows.
+
+## Put the file on the console
+
+| Console | Where it goes |
+|---|---|
+| Avolites Titan | `Documents\Titan\Personalities`, then restart Titan |
+| grandMA2 | `gma2\library` on a USB stick, then Setup, Patch & Fixture Schedule, Fixture Types, import. One file per mode |
+| grandMA3 | `grandMA3\gma3_library\fixturetypes` on a USB stick, then Patch, Fixture Types, import |
+| ChamSys MagicQ | Any folder on a USB stick, then Setup, File Manager, USB Drive. Needs MagicQ 1.8.4.4 or later |
+
+## Privacy
+
+Your fixtures stay on your computer. The app sends nothing to the internet. The Windows app opens a small local service on `127.0.0.1`, protected by a random key, only to read manuals.
+
+## Build it yourself
+
+No tools to install. In PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File src\build.ps1
+```
+
+`src/index.html` is the whole app and `src/App.cs` is the Windows wrapper. The interface is written in Portuguese, with the English text in the `E` table near the top of the script. To add a language, start there.
+
+## Licence
+
+[GPL-3.0-or-later](LICENSE). You can use, change and share it. If you distribute a changed version, its source must stay open under the same licence. There is no warranty.
+
+FixtureSmith is an independent project, not affiliated with Avolites, MA Lighting or ChamSys. Their names and trademarks belong to their owners. Please do not upload manuals or official libraries here.
+
+---
+
+## Português
+
+Cria e converte personalidades de aparelhos de iluminação para **Avolites Titan**, **grandMA2**, **grandMA3** e **ChamSys MagicQ**. É gratuito, funciona sem internet e está em português e inglês.
+
+![O mapa de canais e o editor](docs/img/app-pt.png)
+
+**O que faz**
+
+- **Cria um aparelho** a partir de um modelo, de uma lista de canais ou de um formulário com os modos e as instâncias que precisar.
+- **Converte** entre consolas: abre `.d4`, `.xml`, `.xmlp`, `.gdtf` ou `.zip` e guarda para outra. Não passam paletas, macros nem imagens de gobos.
+- **Guarda para todas as consolas de uma vez**, num ZIP com uma pasta para cada uma.
+- **Avisa dos erros** antes de exportar.
+- **Lê um manual digitalizado** (só na app de Windows), sem internet. É um ponto de partida: compare todos os canais com o manual.
+
+**Instalar:** descarregue o `FixtureSmith.exe` em [Releases](../../releases/latest) e abra-o. Não precisa de instalação. Como o ficheiro não está assinado, o Windows pode mostrar um aviso.
+
+**É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2 e o MagicQ foram verificados no software para PC, e o grandMA3 ainda não foi testado. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
+
+Software livre com licença [GPL-3.0](LICENSE), sem garantia e sem ligação às marcas das consolas.

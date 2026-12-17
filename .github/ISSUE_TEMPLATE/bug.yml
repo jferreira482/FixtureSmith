@@ -1,0 +1,17 @@
+name: Something is wrong / Há um erro
+description: Report a problem in the app. Comunique um problema da app.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect? / O que aconteceu e o que esperava? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to repeat it / Passos para repetir }
+    validations: { required: true }
+  - type: textarea
+    id: file
+    attributes:
+      label: Your personality file / O seu ficheiro
+      description: "Drag it here in a .zip. Please do not attach manuals or official libraries. / Arraste-o para aqui num .zip. Não junte manuais nem bibliotecas oficiais."
