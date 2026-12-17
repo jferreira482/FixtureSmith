@@ -1,0 +1,34 @@
+name: Share a personality / Partilhar uma personalidade
+description: Add a fixture you made to the Community list. Junte um aparelho feito por si à lista da Comunidade.
+title: "[Personality] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use **Community, Share the open fixture** in [FixtureSmith](https://jferreira482.github.io/FixtureSmith/app/): it fills in the code for you.
+        Use **Comunidade, Partilhar o aparelho aberto** na app: o código já vem preenchido.
+  - type: textarea
+    id: code
+    attributes:
+      label: Code / Código
+      description: Made by the app. It starts with FS1. / Feito pela app. Começa por FS1.
+    validations: { required: true }
+  - type: dropdown
+    id: tested
+    attributes:
+      label: Tested with the real fixture on / Testado com o aparelho real em
+      multiple: true
+      options: [Not tested yet / Ainda não testado, Avolites Titan, grandMA2, grandMA3, ChamSys MagicQ]
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: Notes / Notas, description: "Optional: what is missing or odd. / Opcional: o que falta ou é estranho." }
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules / Regras
+      options:
+        - label: I made this personality. It is not copied from an official library. / Fui eu que fiz esta personalidade. Não é cópia de uma biblioteca oficial.
+          required: true
+        - label: Anyone may use and change it, for free (CC0). / Qualquer pessoa a pode usar e alterar, de graça (CC0).
+          required: true

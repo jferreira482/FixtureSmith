@@ -49,14 +49,15 @@ label>input,label>select{margin-top:4px;font-size:16px;font-weight:400}
 #modes{margin:0 0 16px;gap:6px}
 .band #modes button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff;font-weight:600}
 #modes small{font-size:13px;margin-left:8px;opacity:.75;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:var(--accink);font-weight:500;text-decoration:none;margin-top:8px}
 /* criar à medida e biblioteca */
 .mk{border-top:1px solid var(--line);padding:16px 0}
 .mk textarea{min-height:64px;margin:4px 0 0;font-size:16px;font-weight:400}
 .mk .fields{margin-bottom:12px}.mk label+label{margin-top:10px}.mk .fields label+label{margin-top:0}
 #chips{gap:6px;margin:10px 0 18px}#chips button{min-height:36px;padding:0 11px;font-size:14px}
-#lbl{list-style:none;margin:14px 0 0;padding:0}
-#lbl li{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-#lbl li>div:first-child{flex:1 1 220px}
+#lbl,.lst{list-style:none;margin:14px 0 0;padding:0}
+#lbl li,.lst li{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#lbl li>div:first-child,.lst li>div:first-child{flex:1 1 220px}
 /* mapa DMX */
 #map{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px}
 .band .cell{min-height:78px;padding:8px 9px;text-align:left;border:1px solid color-mix(in srgb,var(--c) 34%,#000);border-radius:8px;background:color-mix(in srgb,var(--c) 15%,#000);color:#f5f5f6;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.2}
@@ -118,7 +119,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 <div class="row"><h1 class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="q" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9426"/></linearGradient><linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#a9c4ff"/><stop offset="1" stop-color="#3f6bff"/></linearGradient></defs><rect width="256" height="256" rx="56"/><path d="M50 54a12 12 0 0 1 12-12h30v172H62a12 12 0 0 1-12-12Z" fill="#fff"/><path d="M98 62 214 42v78L98 92Z" fill="url(#q)"/><path d="M98 130l78-12v58l-78-18Z" fill="url(#f)"/></svg>FixtureSmith <small class="beta">beta</small></h1>
 <button id="inst" hidden>Instalar</button>
 <button id="lang"></button>
-<button id="undo">Anular</button><button id="redo">Refazer</button><button id="edit">Editar lista</button><button id="conv">Converter</button><button id="libr">Biblioteca</button><button id="new" class="p">Novo aparelho</button></div>
+<button id="undo">Anular</button><button id="redo">Refazer</button><button id="edit">Editar lista</button><button id="conv">Converter</button><button id="libr">Biblioteca</button><button id="comu">Comunidade</button><button id="new" class="p">Novo aparelho</button></div>
 <div class="ident">
 <label>Aparelho<input id="name" maxlength="60" placeholder="Nome do aparelho" autocomplete="off"></label>
 <label>Fabricante<input id="maker" maxlength="60" placeholder="Fabricante" autocomplete="off"></label>
@@ -147,12 +148,16 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 
 <dialog id="dlg" aria-labelledby="dt">
 <div class="row" style="justify-content:space-between"><h2 id="dt">Começar um aparelho</h2><button id="close">Fechar</button></div>
-<div class="tabs" role="tablist"><button role="tab" data-tab="mod">Modelo</button><button role="tab" data-tab="med">À medida</button><button role="tab" data-tab="lst">Lista de canais</button><button role="tab" data-tab="man" id="tman">Fotos do manual</button><button role="tab" data-tab="fil">Converter</button><button role="tab" data-tab="bib">Biblioteca</button></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="mod">Modelo</button><button role="tab" data-tab="med">À medida</button><button role="tab" data-tab="lst">Lista de canais</button><button role="tab" data-tab="man" id="tman">Fotos do manual</button><button role="tab" data-tab="fil">Converter</button><button role="tab" data-tab="bib">Biblioteca</button><button role="tab" data-tab="com">Comunidade</button></div>
 <div data-pane="mod"><p>Ordens de canais genéricas. Confirme cada canal no manual do seu aparelho.</p><div class="pre" id="pre"></div></div>
 <div data-pane="med"><p>Diga quantos modos e quantas instâncias tem o aparelho e escreva os canais pela ordem DMX. Os valores ficam com o que é normal nas bibliotecas oficiais.</p>
 <div class="fields" style="margin-top:14px"><label class="w">Aparelho<input id="mname" maxlength="60" autocomplete="off"></label><label>Fabricante<input id="mmaker" maxlength="60" placeholder="Fabricante" autocomplete="off"></label><label>Quantos modos<input id="nmod" type="number" min="1" max="20" value="1"></label></div>
 <p class="mute" style="margin-top:14px">Toque para juntar ao campo em que está a escrever:</p><div class="row" id="chips"></div>
 <div id="mks"></div><button class="p" id="mkgo">Criar aparelho</button></div>
+<div data-pane="com"><p>Personalidades feitas por outros iluminadores. Confirme sempre com o aparelho real antes de um espetáculo.</p>
+<label style="margin-top:14px">Procurar<input id="cq" type="search" placeholder="Marca, modelo ou canais, por exemplo wash 27" autocomplete="off"></label><p id="cst" class="mute" role="status" style="margin-top:12px"></p><ul id="cl" class="lst"></ul>
+<h3 style="margin-top:22px">Partilhar a sua</h3><p class="mute">Partilhe só o que fez, nunca ficheiros das bibliotecas oficiais. O envio é feito no GitHub, com uma conta gratuita, e fica público com o seu nome de utilizador. Aparece nesta lista depois de aprovado.</p>
+<button id="csend" style="margin-top:12px">Partilhar o aparelho aberto</button><div id="csout" hidden style="margin-top:14px"></div></div>
 <div data-pane="bib"><p id="lbwhere"></p>
 <div class="row" style="margin-top:14px"><button class="p" id="lbsave">Guardar o aparelho aberto</button></div>
 <label style="margin-top:12px;display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px"><input type="checkbox" id="lbok" style="width:22px;min-height:22px;flex:none;margin:0">Já testei com o aparelho real</label>
@@ -175,7 +180,29 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 {
 /* ---------- língua: os textos estão em português e E tem o inglês ---------- */
 const EN=(()=>{let l;try{l=localStorage.getItem('fixturesmith.lang')}catch(e){}return(l||(/^pt/i.test(navigator.language)?'pt':'en'))==='en'})();
-const E={"Anular":"Undo",
+const E={"Comunidade":"Community",
+"Personalidades feitas por outros iluminadores. Confirme sempre com o aparelho real antes de um espetáculo.":"Personalities made by other lighting people. Always check them with the real fixture before a show.",
+"Marca, modelo ou canais, por exemplo wash 27":"Make, model or channels, for example wash 27",
+"Partilhar a sua":"Share yours",
+"Partilhe só o que fez, nunca ficheiros das bibliotecas oficiais. O envio é feito no GitHub, com uma conta gratuita, e fica público com o seu nome de utilizador. Aparece nesta lista depois de aprovado.":"Share only what you made, never files from the official libraries. You send it on GitHub, with a free account, and it is public with your username. It appears in this list once approved.",
+"Partilhar o aparelho aberto":"Share the open fixture",
+"A procurar personalidades…":"Looking for personalities…",
+"Não foi possível ver a lista. É preciso internet. Feche e volte a abrir este separador.":"The list could not be loaded. It needs internet. Close this tab and open it again.",
+"Ainda não há personalidades. Partilhe a primeira.":"There are no personalities yet. Share the first one.",
+"Nenhuma corresponde à procura.":"Nothing matches your search.",
+"São muitas. Escreva a marca ou o modelo para encurtar a lista.":"There are many. Type the make or model to shorten the list.",
+"O autor testou com o aparelho real em":"The author tested it with the real fixture on",
+"Por":"By",
+"Aberto da Comunidade. Escolha a consola e guarde.":"Opened from the Community. Choose the console and save.",
+"Não foi possível abrir esta personalidade. Verifique a ligação e tente de novo.":"This personality could not be opened. Check your connection and try again.",
+"Preencha o nome e o fabricante do aparelho antes de partilhar.":"Fill in the fixture name and manufacturer before sharing.",
+"na verificação. Corrija antes de partilhar.":"under Check. Fix them before sharing.",
+"Não foi possível preparar o aparelho para partilhar.":"The fixture could not be prepared for sharing.",
+"Este aparelho é grande. Copie o código e cole-o no formulário.":"This fixture is large. Copy the code and paste it into the form.",
+"Copiar código":"Copy code",
+"Abrir o formulário no GitHub":"Open the form on GitHub",
+"Nada é enviado até carregar em Create, no GitHub.":"Nothing is sent until you press Create on GitHub.",
+"Anular":"Undo",
 "Refazer":"Redo",
 "Editar lista":"Edit list",
 "Converter":"Convert",
@@ -1299,7 +1326,7 @@ async function save(){
 
 /* ---------- começar um aparelho ---------- */
 $('pre').innerHTML=Object.keys(PRE).map(k=>`<button data-pre="${esc(k)}">${esc(_t(k))}<span>${PRE[k].length}${_t(' canais')}</span></button>`).join('');
-function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);$('dt').textContent=t==='bib'?_t('Biblioteca'):t==='fil'?_t('Converter personalidades'):_t('Começar um aparelho');$('st').textContent='';if(t==='bib')drawLib()}
+function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t);$('dt').textContent=t==='bib'?_t('Biblioteca'):t==='com'?_t('Comunidade'):t==='fil'?_t('Converter personalidades'):_t('Começar um aparelho');$('st').textContent='';if(t==='bib')drawLib();if(t==='com'){$('csout').hidden=true;getCom()}}
 function open(t){tab(t);$('list').value=fx.ch.map(c=>c.name).join('\n');if(!$('dlg').open)$('dlg').showModal()}
 function load(f){edit('',()=>{fx=fixUp(f);sel=0;tv=f.ch[0]?dv(f.ch[0]):0});$('exst').textContent='';$('dlg').close()}
 /* ---------- criar à medida ---------- */
@@ -1372,6 +1399,56 @@ async function delLib(id,b){
  b.disabled=true;try{await LB.del(id);$('st').textContent=_t('Aparelho apagado da biblioteca.')}catch(e){b.disabled=false;$('st').textContent=_t('Não foi possível apagar.')}
 }
 drawLib();
+/* ---------- comunidade: a lista e os ficheiros vivem no GitHub, só se vão buscar quando se abre este separador ---------- */
+const REPO='https://github.com/jferreira482/FixtureSmith',COM='https://raw.githubusercontent.com/jferreira482/FixtureSmith/main/community/';
+/* clean:start - o GitHub usa esta mesma função para verificar o que recebe (.github/community/check.mjs) */
+function cleanFx(x){
+ const bad=m=>{throw Error(m)},txt=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+ const num=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b?v:bad('number'),int=(v,a,b)=>Number.isInteger(v)?num(v,a,b):bad('number'),opt=(v,f)=>v==null?null:f(v);
+ const rng=r=>{const o={from:int(r.from,0,255),to:int(r.to,0,255),label:txt(r.label,60)};if(o.from>o.to)bad('range');if(r.color!=null&&r.color!==''){if(!/^#[0-9a-f]{6}$/i.test(r.color))bad('colour');o.color=r.color}if(r.v)o.v=1;return o};
+ const chn=c=>{if(typeof c?.fn!=='string'||!/^[a-zA-Z0-9]{1,7}$/.test(c.fn))bad('function');if(!Array.isArray(c.ranges)||c.ranges.length>256)bad('ranges');
+  const o={name:txt(c.name,40),fn:c.fn,loc:opt(c.loc,v=>int(v,0,255)),def:opt(c.def,v=>int(v,0,255)),ranges:c.ranges.map(rng),zone:opt(c.zone,v=>int(v,0,512))};
+  if(c.deg!=null)o.deg=num(c.deg,1,1440);for(const k of['za','zb'])if(c[k]!=null)o[k]=num(c[k],0,360);for(const k of['inv','own','hi'])if(c[k])o[k]=1;return o};
+ const chs=a=>{if(!Array.isArray(a)||!a.length||a.length>512)bad('channels');return a.map(chn)};
+ if(!x||typeof x!=='object')bad('fixture');
+ const ms=x.modes;if(!Array.isArray(ms)||ms.length>40||ms.filter(m=>m===null).length!==1)bad('modes');
+ const o={name:txt(x.name,60),maker:txt(x.maker,60),mode:txt(x.mode,60),ch:chs(x.ch),modes:ms.map(m=>m===null?null:{mode:txt(m?.mode,60),ch:chs(m?.ch)}),v:2};
+ if(!o.name)bad('name');if(!o.maker)bad('maker');return o;
+}
+/* clean:end */
+let coms=null,comBusy=0;
+async function getCom(){
+ if(coms||comBusy)return drawCom();comBusy=1;$('cst').textContent=_t('A procurar personalidades…');$('cl').innerHTML='';
+ try{const r=await fetch(COM+'index.json',{signal:AbortSignal.timeout(15000),credentials:'omit'});if(!r.ok)throw 0;const j=await r.json();
+  coms=(Array.isArray(j)?j:[]).filter(x=>x&&/^\d{1,9}$/.test(x.id)&&typeof x.name==='string'&&Array.isArray(x.modes)&&Array.isArray(x.tested));}
+ catch(e){coms=null}
+ comBusy=0;drawCom();
+}
+function drawCom(){
+ if(comBusy)return;
+ if(!coms){$('cl').innerHTML='';$('cst').textContent=_t('Não foi possível ver a lista. É preciso internet. Feche e volte a abrir este separador.');return}
+ const w=norm($('cq').value).split(' ').filter(Boolean),l=coms.filter(x=>{const h=norm([x.maker,x.name,...x.modes.map(m=>m.n+' '+m.c+' '+m.c+'ch')].join(' '));return w.every(k=>h.includes(k))}).sort((a,b)=>norm(a.maker+' '+a.name).localeCompare(norm(b.maker+' '+b.name)));
+ $('cst').textContent=!coms.length?_t('Ainda não há personalidades. Partilhe a primeira.'):!l.length?_t('Nenhuma corresponde à procura.'):l.length>100?_t('São muitas. Escreva a marca ou o modelo para encurtar a lista.'):'';
+ $('cl').innerHTML=l.slice(0,100).map(x=>'<li><div><b>'+esc(x.maker+' '+x.name)+'</b><br><span class="mute">'+x.modes.slice(0,12).map(m=>esc(m.c)+_t(' canais')).join(', ')+'. '+(x.tested.length?_t('O autor testou com o aparelho real em ')+esc(x.tested.join(', '))+'.':_t('Ainda não testado com o aparelho real.'))+(x.by?' '+_t('Por ')+esc(x.by)+'.':'')+'</span></div><button data-com="'+esc(x.id)+'">'+_t('Abrir')+'</button></li>').join('');
+}
+async function openCom(id,b){
+ const st=$('cst');if(!/^\d{1,9}$/.test(id))return;b.disabled=true;st.textContent=_t('A abrir…');
+ try{const r=await fetch(COM+'fixtures/'+id+'.json',{signal:AbortSignal.timeout(15000),credentials:'omit'});if(!r.ok)throw 0;
+  const f={id:uuid(),...cleanFx((await r.json()).fx)};if(!valid(f))throw 0;load(fixUp(f));st.textContent='';
+  $('exst').textContent=_t('Aberto da Comunidade. Escolha a consola e guarde.')}
+ catch(e){st.textContent=_t('Não foi possível abrir esta personalidade. Verifique a ligação e tente de novo.')}
+ b.disabled=false;
+}
+async function comCode(f){const z=await pipe(new TextEncoder().encode(JSON.stringify(cleanFx(f))),new CompressionStream('gzip'));let t='';z.forEach(c=>t+=String.fromCharCode(c));return'FS1.'+btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function shareCom(){
+ const o=$('csout'),say=t=>{o.hidden=false;o.textContent=t},bad=checkAll().flat().filter(x=>x.bad).length;
+ if(!fx.name.trim()||!fx.maker.trim())return say(_t('Preencha o nome e o fabricante do aparelho antes de partilhar.'));
+ if(bad)return say(_t('Há ')+bad+(bad>1?_t(' erros'):_t(' erro'))+_t(' na verificação. Corrija antes de partilhar.'));
+ let code;try{code=await comCode(fx)}catch(e){return say(_t('Não foi possível preparar o aparelho para partilhar.'))}
+ const u=REPO+'/issues/new?template=personality.yml&title='+encodeURIComponent('[Personality] '+fx.maker.trim()+' '+fx.name.trim()),one=u.length+code.length<7000;
+ o.hidden=false;o.innerHTML='<p><b>'+esc(fx.maker.trim()+' '+fx.name.trim())+'</b>: '+allModes().map(m=>m.ch.length+_t(' canais')).join(', ')+'.</p>'+(one?'':'<p>'+_t('Este aparelho é grande. Copie o código e cole-o no formulário.')+'</p><textarea id="ccode" readonly rows="3"></textarea><button id="ccopy" style="margin:8px 8px 0 0">'+_t('Copiar código')+'</button>')+'<a class="btn" target="_blank" rel="noopener">'+_t('Abrir o formulário no GitHub')+'</a><p class="mute" style="margin-top:8px">'+_t('Nada é enviado até carregar em Create, no GitHub.')+'</p>';
+ if(!one)$('ccode').value=code;o.querySelector('a').href=u+(one?'&code='+code:'');o.scrollIntoView({block:'nearest'});
+}
 function applyList(){
  const names=$('list').value.split(/[\n;]+/).map(x=>x.replace(/^\s*\d+\s*[.)\-:]\s*/,'').trim()).filter(Boolean).slice(0,512);
  if(!names.length){$('st').textContent=_t('Escreva pelo menos um canal.');return}
@@ -1881,6 +1958,10 @@ document.addEventListener('click',e=>{
  else if(t.id==='mkgo')makeIt();
  else if(t.id==='libr'||t.id==='tolib')open('bib');
  else if(t.id==='lbsave')saveLib();
+ else if(t.id==='comu')open('com');
+ else if(t.id==='csend')shareCom();
+ else if(d.com!==undefined)openCom(d.com,t);
+ else if(t.id==='ccopy')navigator.clipboard.writeText($('ccode').value).then(()=>t.textContent=_t('Copiado'),()=>{$('ccode').select();t.textContent=_t('Selecione e copie')});
  else if(d.rm!==undefined)edit('',()=>fx.ch[sel].ranges.splice(+d.rm,1));
  else if(d.tab)tab(d.tab);
  else if(d.pre)load(fresh(_t(d.pre),PRE[d.pre]));
@@ -1907,6 +1988,7 @@ document.addEventListener('input',e=>{
  if(d.mk!==undefined){mks[+d.mk][d.f]=d.f==='k'?Math.max(1,Math.min(170,Math.round(+t.value)||1)):t.value;mkTot()}
  else if(t.id==='nmod'){if(t.value!=='')mkSize(+t.value)}
  else if(t.id==='lbq')drawLib();
+ else if(t.id==='cq')drawCom();
  else if(/^(name|maker|mode)$/.test(t.id))edit(t.id,()=>fx[t.id]=t.value);
  else if(t.id==='tv'){tv=+t.value;drawBar()}
  else if(t.id==='cname')edit('cname'+sel,()=>ch.name=t.value);

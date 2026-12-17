@@ -1,0 +1,45 @@
+# Checks personalities shared through issues. Publishes one only when the repository owner comments /approve
+name: Community
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: community-${{ github.event_name }}-${{ github.event_name == 'issues' && github.event.issue.number || 'owner' }}
+  cancel-in-progress: false
+jobs:
+  check:
+    if: >-
+      (github.event_name == 'issues' && (startsWith(github.event.issue.title, '[Personality]') || contains(github.event.issue.body, 'FS1.')))
+      || (github.event_name == 'issue_comment' && !github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: check
+        run: node .github/community/check.mjs
+      - name: Save the list
+        if: steps.check.outputs.result
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+          RESULT: ${{ steps.check.outputs.result }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add community
+          git diff --cached --quiet || git commit -m "Community: ${RESULT} personality from issue ${NUMBER}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Tell the author
+        if: steps.check.outputs.result
+        env:
+          DONE: ${{ steps.check.outputs.result }}
+        run: node .github/community/check.mjs done

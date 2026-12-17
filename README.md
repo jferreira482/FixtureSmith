@@ -12,6 +12,7 @@
 - **Convert** between consoles: open `.d4`, `.xml`, `.xmlp`, `.gdtf` or `.zip` and save for another console. Modes, channels, zones, ranges, colours, default and Locate values carry over. Palettes, macros and gobo images do not.
 - **Save for every console at once**, in one ZIP with a folder per console.
 - **Check for mistakes** before you export: overlapping ranges, missing channels, a Locate value that lands on a reset.
+- **Find and share personalities** in the Community tab, and save them for your console.
 - **Read a scanned manual** (Windows app only). It runs on your computer, without internet. Treat the result as a first draft and compare every channel with the manual.
 
 ## What has been tested
@@ -38,6 +39,17 @@ Needs Windows 10 or 11. The manual reader uses the text reader that comes with W
 
 Open the [web app](https://jferreira482.github.io/FixtureSmith/app/) and install it from the browser. It gets its own icon and works without internet. It does everything except read scanned manuals. [How to install it](https://jferreira482.github.io/FixtureSmith/#install).
 
+| Device | Status |
+|---|---|
+| Windows 11 | Tested |
+| iPhone | Tested, also without internet |
+| Mac, Chrome | Tested without internet |
+| Android | **Not tested yet** |
+
+## Community personalities
+
+Open **Community** in the app, search, open a fixture and save it for your console. To add yours, open it and press **Share the open fixture**: a GitHub form opens with the code filled in. GitHub checks the file, and it appears in the app once approved. Share only what you made, never files from the official libraries. Shared personalities are [CC0](community/README.md).
+
 ## Put the file on the console
 
 | Console | Where it goes |
@@ -49,7 +61,7 @@ Open the [web app](https://jferreira482.github.io/FixtureSmith/app/) and install
 
 ## Privacy
 
-Your fixtures stay on your computer. The app sends nothing to the internet. The Windows app opens a small local service on `127.0.0.1`, protected by a random key, only to read manuals.
+Your fixtures stay on your device. The app goes online only when you open the Community tab, to download the list from GitHub. Nothing of yours is sent unless you share a fixture and press Create on GitHub; then it is public. The Windows app opens a small local service on `127.0.0.1`, protected by a random key, only to read manuals.
 
 ## Build it yourself
 
@@ -85,6 +97,7 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 - **Converte** entre consolas: abre `.d4`, `.xml`, `.xmlp`, `.gdtf` ou `.zip` e guarda para outra. Não passam paletas, macros nem imagens de gobos.
 - **Guarda para todas as consolas de uma vez**, num ZIP com uma pasta para cada uma.
 - **Avisa dos erros** antes de exportar.
+- **Comunidade:** encontre personalidades de outros iluminadores e partilhe as suas. O envio é feito no GitHub e só aparece depois de aprovado. Partilhe só o que fez, nunca ficheiros das bibliotecas oficiais.
 - **Lê um manual digitalizado** (só na app de Windows), sem internet. É um ponto de partida: compare todos os canais com o manual.
 
 **Instalar:** descarregue o `FixtureSmith.exe` em [Releases](../../releases/latest) e abra-o. Não precisa de instalação. Como o ficheiro não está assinado, o Windows pode mostrar um aviso.
