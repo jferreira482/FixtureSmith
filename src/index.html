@@ -16,7 +16,7 @@
 :root{color-scheme:dark;--bg:#000;--panel:#0c0c0d;--ink:#f5f5f6;--mute:#a2a2a9;--line:#2a2a2e;--soft:#151517;--band:#000;--acc:#fff;--accink:#000;--bad:#ff7a7d}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
 .band,main{padding-left:max(16px,calc((100vw - 1240px)/2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100vw - 1240px)/2),env(safe-area-inset-right,0px))}
 .band{background:var(--band);color:#fff;border-bottom:1px solid var(--line);padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:26px}
 h1{font-size:15px;font-weight:600;color:var(--mute);margin:0;flex:1 1 auto}
@@ -115,6 +115,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 <body>
 <header class="band">
 <div class="row"><h1 class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="q" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9426"/></linearGradient><linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#a9c4ff"/><stop offset="1" stop-color="#3f6bff"/></linearGradient></defs><rect width="256" height="256" rx="56"/><path d="M50 54a12 12 0 0 1 12-12h30v172H62a12 12 0 0 1-12-12Z" fill="#fff"/><path d="M98 62 214 42v78L98 92Z" fill="url(#q)"/><path d="M98 130l78-12v58l-78-18Z" fill="url(#f)"/></svg>FixtureSmith <small class="beta">beta</small></h1>
+<button id="inst" hidden>Instalar</button>
 <button id="lang"></button>
 <button id="undo">Anular</button><button id="redo">Refazer</button><button id="edit">Editar lista</button><button id="conv">Converter</button><button id="libr">Biblioteca</button><button id="new" class="p">Novo aparelho</button></div>
 <div class="ident">
@@ -157,7 +158,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 <label style="margin-top:16px">Procurar<input id="lbq" type="search" placeholder="Nome ou fabricante" autocomplete="off"></label><ul id="lbl"></ul></div>
 <div data-pane="lst"><label for="list">Um canal por linha, pela ordem DMX</label><textarea id="list" placeholder="Pan&#10;Pan Fine&#10;Tilt&#10;Dimmer"></textarea><p class="mute">As funções são reconhecidas pelo nome, em português ou inglês. Os canais com o mesmo nome mantêm o que já editou.</p><button class="p" id="apply" style="margin-top:12px">Usar esta lista</button></div>
 <div data-pane="man">
-<div id="manno" hidden><p>Para ler manuais, abra a app pelo ficheiro .exe, que lê sem internet.</p></div>
+<div id="manno" hidden><p>A leitura de manuais só existe na app de Windows (.exe). Aqui, use Lista de canais e escreva um canal por linha.</p></div>
 <div id="mansi"><p id="manhow">Junte as páginas com a tabela DMX, em fotos ou em PDF.</p>
 <label id="dropz" style="margin-top:14px">Fotos ou PDF do manual<input type="file" id="photos" accept="image/*,application/pdf,.pdf" multiple></label>
 <ul id="phl"></ul>
@@ -214,7 +215,7 @@ const E={"Anular":"Undo",
 "Um canal por linha, pela ordem DMX":"One channel per line, in DMX order",
 "As funções são reconhecidas pelo nome, em português ou inglês. Os canais com o mesmo nome mantêm o que já editou.":"Functions are recognised by name, in English or Portuguese. Channels that keep their name keep your edits.",
 "Usar esta lista":"Use this list",
-"Para ler manuais, abra a app pelo ficheiro .exe, que lê sem internet.":"To read manuals, use the Windows app (.exe). It reads them without internet.",
+"A leitura de manuais só existe na app de Windows (.exe). Aqui, use Lista de canais e escreva um canal por linha.":"Reading manuals is only available in the Windows app (.exe). Here, use Channel list and type one channel per line.","Instalar":"Install","Guardado.":"Saved.","Gravação cancelada. O aparelho continua aqui.":"Saving was cancelled. Your fixture is still here.",
 "Junte as páginas com a tabela DMX, em fotos ou em PDF.":"Add the pages with the DMX table, as photos or PDF.",
 "Fotos ou PDF do manual":"Photos or PDF of the manual",
 "Páginas do PDF a ler":"PDF pages to read",
@@ -1265,10 +1266,13 @@ async function fileOf(k){
  return zip([['description.xml',d]]);
 }
 // fora do claude.ai o navegador transfere o ficheiro diretamente, sem ZIP
+const IOS=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function direct(){
  const st=$('exst');
  try{
   const one=con==='all'?null:await filesOf(con),all=!one||one.length>1,data=all?await bundle():one[0][1],f=all?zipName():one[0][0];
+  // no iPhone e no iPad, a folha de partilha é o caminho seguro para "Guardar em Ficheiros"
+  if(IOS&&navigator.canShare){const x=new File([data],f,{type:'application/octet-stream'});if(navigator.canShare({files:[x]})){try{await navigator.share({files:[x]});st.textContent=_t('Guardado.');return}catch(e){if(e.name==='AbortError'){st.textContent=_t('Gravação cancelada. O aparelho continua aqui.');return}}}}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   st.textContent=all?_t('Transferência pedida: ')+f+_t('. Extraia-o e use a pasta de cada consola.'):_t('Transferência pedida: ')+f+_t('. Procure-o na pasta Transferências.');
  }catch(e){st.textContent=_t('Não foi possível criar o ficheiro. Veja os erros assinalados na verificação e tente de novo.')}
@@ -1949,6 +1953,17 @@ $('lang').onclick=()=>{clearTimeout(saveT);try{localStorage.setItem('fixturesmit
 {const g=/^([\w-]+)\.github\.io$/.exec(location.hostname),code=CODE||(g?'https://github.com/'+g[1]+'/'+location.pathname.split('/')[1]:'');
  [[COFFEE,_t('Pagar um café ao autor')],[code,_t('Código e versões novas')]].forEach(([u,t])=>{if(!u)return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;$('links').append(a)});
  if(!$('links').firstChild)$('links').remove()}
+// versão web: instalar e abrir sem internet (a ligação ao manifesto só existe em docs/app)
+if(document.querySelector('link[rel=manifest]')&&'serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const b=$('inst');let ask=null;
+ const inside=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});
+ addEventListener('appinstalled',()=>{b.hidden=true});
+ // o Safari não deixa a página pedir a instalação: mostra como se faz
+ if(!inside&&/^Apple/.test(navigator.vendor))b.hidden=false;
+ b.onclick=async()=>{if(!ask){location.href='../#install';return}ask.prompt();const r=await ask.userChoice;ask=null;b.hidden=r.outcome==='accepted'};
+}
 tab('mod');draw();
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }

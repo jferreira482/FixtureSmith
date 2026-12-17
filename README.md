@@ -34,6 +34,10 @@ Tried it on your console? [Tell us how it went](../../issues/new/choose), good o
 
 Needs Windows 10 or 11. The manual reader uses the text reader that comes with Windows.
 
+### Mac, Android, iPhone and iPad
+
+Open the [web app](https://jferreira482.github.io/FixtureSmith/app/) and install it from the browser. It gets its own icon and works without internet. It does everything except read scanned manuals. [How to install it](https://jferreira482.github.io/FixtureSmith/#install).
+
 ## Put the file on the console
 
 | Console | Where it goes |
@@ -80,6 +84,8 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 - **Lê um manual digitalizado** (só na app de Windows), sem internet. É um ponto de partida: compare todos os canais com o manual.
 
 **Instalar:** descarregue o `FixtureSmith.exe` em [Releases](../../releases/latest) e abra-o. Não precisa de instalação. Como o ficheiro não está assinado, o Windows pode mostrar um aviso.
+
+**Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo menos ler manuais digitalizados. [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
 
 **É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2 e o MagicQ foram verificados no software para PC, e o grandMA3 ainda não foi testado. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
 
