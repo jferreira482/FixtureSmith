@@ -1,0 +1,24 @@
+# Builds FixtureSmith.exe from the source and publishes it when a version tag (v0.9-beta, v1.0...) is pushed
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File src\build.ps1
+          if (-not (Test-Path FixtureSmith.exe)) { throw 'FixtureSmith.exe was not built' }
+          if ((Get-Item FixtureSmith.exe).Length -lt 150000) { throw 'FixtureSmith.exe is too small' }
+          Get-FileHash FixtureSmith.exe
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" FixtureSmith.exe --title "FixtureSmith ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md --verify-tag
