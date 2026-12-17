@@ -143,7 +143,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 </section>
 </div>
 </main>
-<footer class="foot"><p>Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2 e o ChamSys MagicQ foram verificados no software das marcas para PC. O grandMA3 ainda não foi testado.</p><p>Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</p><p>Software livre, licença GPL-3.0, sem qualquer garantia.</p><p id="links"></p></footer>
+<footer class="foot"><p>Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.</p><p>Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</p><p>Software livre, licença GPL-3.0, sem qualquer garantia.</p><p id="links"></p></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
 <div class="row" style="justify-content:space-between"><h2 id="dt">Começar um aparelho</h2><button id="close">Fechar</button></div>
@@ -254,7 +254,7 @@ const E={"Comunidade":"Community",
 "Abra uma personalidade da Avolites, do grandMA2 ou do grandMA3 e guarde-a para outra consola. Passam os modos, os canais, as zonas, as faixas, as cores e os valores de início e de Locate. Não passam paletas, macros nem imagens de gobos.":"Open an Avolites, grandMA2 or grandMA3 personality and save it for another console. Modes, channels, zones, ranges, colours, default and Locate values carry over. Palettes, macros and gobo images do not.",
 "Ficheiro .d4, .xml, .xmlp, .gdtf ou .zip":".d4, .xml, .xmlp, .gdtf or .zip file",
 "O grandMA2 tem um ficheiro por modo. Escolha todos os do mesmo aparelho para os juntar.":"grandMA2 has one file per mode. Select all the files of the same fixture to join them.",
-"Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2 e o ChamSys MagicQ foram verificados no software das marcas para PC. O grandMA3 ainda não foi testado.":"Beta version. Confirmed on a console: Avolites Titan. grandMA2 and ChamSys MagicQ were checked in the makers' PC software. grandMA3 has not been tested yet.",
+"Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.":"Beta version. Confirmed on a console: Avolites Titan. grandMA2, grandMA3 and ChamSys MagicQ were checked in the makers' PC software.",
 "Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.":"Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.",
 "Pagar um café ao autor":"Buy the author a coffee",
 "Código e versões novas":"Source code and new versions",
@@ -924,9 +924,9 @@ function gdtf(){
  const wheels={},used={},GE=[],MD=[],names=modeNames();let nd=0;
  allModes().forEach((_,mi)=>inMode(mi,()=>{
  const L=layout(),Q=zoneDefs(L),cnt={},sf=mi?' M'+(mi+1):'',body='Body'+sf,geo=D=>D?D.name+sf:body,RL=[];let s='';
- // dimmer virtual onde há cores sem dimmer próprio
- const virt=virtuals(L,Q);
- const vd=D=>{const g=geo(D);used.Dimmer=DM;s+=`<DMXChannel DMXBreak="1" Offset="" Highlight="255/1" Geometry="${g}"><LogicalChannel Attribute="Dimmer"><ChannelFunction Name="Dimmer" Attribute="Dimmer" DMXFrom="0/1" Default="0/1" PhysicalFrom="0" PhysicalTo="1"/></LogicalChannel></DMXChannel>`};
+ // dimmer virtual onde há cores sem dimmer próprio; nas zonas começa a 100% se houver dimmer geral, senão subir só o geral deixava a cor apagada (visto no grandMA3 2.5)
+ const virt=virtuals(L,Q),gdim=fx.ch.some((c,i)=>!L.z[i]&&c.fn==='dim'&&!isInv(c));
+ const vd=D=>{const g=geo(D);used.Dimmer=DM;s+=`<DMXChannel DMXBreak="1" Offset="" Highlight="255/1" Geometry="${g}"><LogicalChannel Attribute="Dimmer"><ChannelFunction Name="Dimmer" Attribute="Dimmer" DMXFrom="0/1" Default="${D&&gdim?255:0}/1" PhysicalFrom="0" PhysicalTo="1"/></LogicalChannel></DMXChannel>`};
  if(virt.has(''))vd(null);Q.defs.forEach(d=>{if(virt.has(d.name))vd(d)});
  fx.ch.forEach((ch,i)=>{
   const m=M[ch.fn];if(m.fine)return;
@@ -1217,6 +1217,7 @@ function chamsys(){
  if(!gs.querySelector('GeometryReference')){const n=A(b0,'Name');[...gs.children].slice(1).forEach(g=>{const o=A(g,'Name');if(g.children.length)return;doc.querySelectorAll('DMXMode,DMXChannel').forEach(e=>{if(A(e,'Geometry')===o)e.setAttribute('Geometry',n)});doc.querySelectorAll('Relation').forEach(e=>['Name','Master','Follower'].forEach(k=>{const v=A(e,k);if(v.startsWith(o+'_')||v.startsWith(o+' '))e.setAttribute(k,n+v.slice(o.length))}));g.remove()})}
  doc.querySelectorAll('DMXMode').forEach(m=>{
   const cs=[...m.querySelectorAll('DMXChannel')],a=c=>A(c.querySelector('LogicalChannel'),'Attribute'),real=new Set(cs.filter(c=>a(c)==='Dimmer'&&A(c,'Offset')).map(c=>A(c,'Geometry')));
+  cs.forEach(c=>{if(a(c)==='Dimmer'&&!A(c,'Offset'))c.querySelector('ChannelFunction').setAttribute('Default','0/1')});
   // como na biblioteca do MagicQ: sem dimmer, as cores começam a 0 para a máquina não acender logo no patch
   cs.forEach(c=>{if(/^ColorAdd_/.test(a(c))&&!real.has(A(c,'Geometry'))&&!real.has(A(m,'Geometry')))c.querySelectorAll('ChannelFunction').forEach(f=>f.setAttribute('Default','0/'+(A(f,'Default').split('/')[1]||1)))});
   // e só com branco quente e frio, o frio vai no primeiro canal de cor e o quente no segundo

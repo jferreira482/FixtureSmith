@@ -24,7 +24,7 @@ This is a **beta**. Always try a personality with the real fixture before a show
 | Avolites Titan | `.d4` | Used on a real console with real fixtures |
 | grandMA2 | `.xml` | Checked in grandMA2 onPC, not on a console with fixtures |
 | ChamSys MagicQ | `.gdtf` | Checked in MagicQ PC 1.9.7.3, not on a console with fixtures |
-| grandMA3 | `.gdtf` | **Not tested yet** |
+| grandMA3 | `.gdtf` | Checked in grandMA3 onPC 2.5.1, not on a console with fixtures |
 
 Tried it on your console? [Tell us how it went](../../issues/new/choose), good or bad.
 
@@ -104,7 +104,7 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 
 **Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo menos ler manuais digitalizados. [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
 
-**É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2 e o MagicQ foram verificados no software para PC, e o grandMA3 ainda não foi testado. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
+**É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2, o grandMA3 e o MagicQ foram verificados no software para PC. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
 
 O FixtureSmith é gratuito. Se lhe poupou tempo numa montagem, pode [pagar-me um café no Ko-fi](https://ko-fi.com/Q8B72CLMP4).
 
