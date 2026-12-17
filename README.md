@@ -2,7 +2,7 @@
 
 <p align="center">Make and convert lighting fixture personalities for <b>Avolites Titan</b>, <b>grandMA2</b>, <b>grandMA3</b> and <b>ChamSys MagicQ</b>.<br>Free, offline, in English and Portuguese.</p>
 
-<p align="center"><a href="../../releases/latest"><b>Download for Windows</b></a> · <a href="#português">Português</a></p>
+<p align="center"><a href="../../releases/latest"><b>Download for Windows</b></a> · <a href="https://ko-fi.com/Q8B72CLMP4">Buy me a coffee</a> · <a href="#português">Português</a></p>
 
 ![The channel map and editor](docs/img/app.png)
 
@@ -61,6 +61,10 @@ powershell -ExecutionPolicy Bypass -File src\build.ps1
 
 `src/index.html` is the whole app and `src/App.cs` is the Windows wrapper. The interface is written in Portuguese, with the English text in the `E` table near the top of the script. To add a language, start there.
 
+## Support
+
+FixtureSmith is free. If it saved you time on a load-in, you can [buy me a coffee on Ko-fi](https://ko-fi.com/Q8B72CLMP4).
+
 ## Licence
 
 [GPL-3.0-or-later](LICENSE). You can use, change and share it. If you distribute a changed version, its source must stay open under the same licence. There is no warranty.
@@ -88,5 +92,7 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 **Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo menos ler manuais digitalizados. [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
 
 **É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2 e o MagicQ foram verificados no software para PC, e o grandMA3 ainda não foi testado. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
+
+O FixtureSmith é gratuito. Se lhe poupou tempo numa montagem, pode [pagar-me um café no Ko-fi](https://ko-fi.com/Q8B72CLMP4).
 
 Software livre com licença [GPL-3.0](LICENSE), sem garantia e sem ligação às marcas das consolas.

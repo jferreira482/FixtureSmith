@@ -1948,7 +1948,7 @@ function start(d){
  if(d?.list){open('lst');$('list').value=d.list}
 }
 // ligações do fundo da página: preencher com os endereços do Ko-fi e do GitHub
-const COFFEE='',CODE='https://github.com/jferreira482/FixtureSmith';
+const COFFEE='https://ko-fi.com/Q8B72CLMP4',CODE='https://github.com/jferreira482/FixtureSmith';
 $('lang').textContent=EN?'Português':'English';$('lang').lang=EN?'pt':'en';
 $('lang').onclick=()=>{clearTimeout(saveT);try{localStorage.setItem('fixturesmith.v1',JSON.stringify({fx,sel,con}));localStorage.setItem('fixturesmith.lang',EN?'pt':'en')}catch(e){}location.reload()};
 {const g=/^([\w-]+)\.github\.io$/.exec(location.hostname),code=CODE||(g?'https://github.com/'+g[1]+'/'+location.pathname.split('/')[1]:'');
