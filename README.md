@@ -63,6 +63,8 @@ Open **Community** in the app, search, open a fixture and save it for your conso
 
 Your fixtures stay on your device. The app goes online only when you open the Community tab, to download the list from GitHub. Nothing of yours is sent unless you share a fixture and press Create on GitHub; then it is public. The Windows app opens a small local service on `127.0.0.1`, protected by a random key, only to read manuals.
 
+The home page of the website counts visits and clicks on its main buttons with [GoatCounter](https://www.goatcounter.com/), without cookies. The app counts nothing, in the browser or on Windows.
+
 ## Build it yourself
 
 No tools to install. In PowerShell:

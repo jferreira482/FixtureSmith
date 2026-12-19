@@ -62,10 +62,12 @@ section{padding:64px 0 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:44p
 <p style="margin-top:18px"><span class="en">Always try a personality with the real fixture before a show, then <a data-to="issues" href="#">tell us how it went</a>.</span><span class="pt">Teste sempre a personalidade com o aparelho real antes de um espetáculo, e depois <a data-to="issues" href="#">conte como correu</a>.</span></p></section>
 </main>
 <footer class="mute"><p><span class="en">Free software under the GPL-3.0 licence, with no warranty. <a data-to="code" href="#">Source code</a></span><span class="pt">Software livre com licença GPL-3.0, sem garantia. <a data-to="code" href="#">Código</a></span></p>
-<p style="margin:0"><span class="en">Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.</span><span class="pt">Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</span></p></footer>
+<p style="margin:0"><span class="en">Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.</span><span class="pt">Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</span></p>
+<p id="count" style="margin:1em 0 0" hidden><span class="en">This page counts visits and clicks on its main buttons with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies. The app itself counts nothing.</span><span class="pt">Esta página conta as visitas e os cliques nos botões principais com o <a href="https://www.goatcounter.com/">GoatCounter</a>, sem cookies. A app não conta nada.</span></p></footer>
 </div>
 <script>
 const COFFEE='https://ko-fi.com/Q8B72CLMP4';
+const GOAT='jferreira482'; // GoatCounter site code. Empty: nothing is counted or sent
 const g=/^([\w-]+)\.github\.io$/.exec(location.hostname),repo=g?'https://github.com/'+g[1]+'/'+location.pathname.split('/')[1]:'..';
 const TO={exe:repo+'/releases/latest/download/FixtureSmith.exe',issues:repo+'/issues/new/choose',code:repo};
 document.querySelectorAll('[data-to]').forEach(a=>a.href=TO[a.dataset.to]);
@@ -74,5 +76,14 @@ const L=document.getElementById('lang'),set=pt=>{document.documentElement.lang=p
 let s;try{s=localStorage.getItem('fixturesmith.lang')}catch(e){}
 set(s?s==='pt':/^pt/i.test(navigator.language));
 L.onclick=()=>{const pt=document.documentElement.lang==='en';set(pt);try{localStorage.setItem('fixturesmith.lang',pt?'pt':'en')}catch(e){}};
+if(GOAT){
+document.getElementById('count').hidden=false;
+let skip=!g||navigator.webdriver||window!==parent;try{if(location.hash==='#dontcount')localStorage.setItem('fixturesmith.dontcount','1');if(localStorage.getItem('fixturesmith.dontcount'))skip=true}catch(e){}
+const hit=(p,t,e)=>{if(skip)return;const q=new URLSearchParams({p,t,rnd:Math.random().toString(36).slice(2,7)});if(e)q.set('e','true');else if(document.referrer&&!document.referrer.startsWith(location.origin))q.set('r',document.referrer);const u='https://'+GOAT+'.goatcounter.com/count?'+q;try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch(x){}new Image().src=u};
+const first=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',first);hit('/','Home')};
+document.addEventListener('visibilitychange',first);first();
+const on=(q,p,t)=>document.querySelectorAll(q).forEach(a=>{for(const n of ['click','auxclick'])a.addEventListener(n,ev=>{if(ev.button<2)hit(p,t,true)})});
+on('[data-to=exe]','download','Download for Windows');on('a[href="app/"]','open-app','Open in the browser');on('#coffee','coffee','Buy me a coffee');
+}
 </script>
 </body></html>
