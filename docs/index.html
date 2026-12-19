@@ -3,87 +3,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>FixtureSmith: fixture personalities for four consoles</title>
-<meta name="description" content="Free app to make and convert lighting fixture personalities for Avolites Titan, grandMA2, grandMA3 and ChamSys MagicQ.">
+<title>Fixture Personality Converter: Avolites, grandMA, MagicQ | FixtureSmith</title>
+<meta name="description" content="Free app to make and convert lighting fixture personalities for Avolites Titan (.d4), grandMA2 (.xml), grandMA3 (.gdtf) and ChamSys MagicQ. Works offline.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content="FixtureSmith"><meta property="og:description" content="Make a fixture once. Save it for four consoles.">
+<link rel="canonical" href="https://jferreira482.github.io/FixtureSmith/">
+<link rel="alternate" hreflang="en" href="https://jferreira482.github.io/FixtureSmith/">
+<link rel="alternate" hreflang="pt" href="https://jferreira482.github.io/FixtureSmith/pt/">
+<link rel="alternate" hreflang="x-default" href="https://jferreira482.github.io/FixtureSmith/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jferreira482.github.io/FixtureSmith/">
+<meta property="og:title" content="Fixture Personality Converter: Avolites, grandMA, MagicQ | FixtureSmith"><meta property="og:description" content="Free app to make and convert lighting fixture personalities for Avolites Titan (.d4), grandMA2 (.xml), grandMA3 (.gdtf) and ChamSys MagicQ. Works offline.">
+<meta property="og:image" content="https://jferreira482.github.io/FixtureSmith/img/app.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
-<style>
-:root{color-scheme:dark;--ink:#f5f5f6;--mute:#a2a2a9;--line:#2a2a2e;--amber:#ffb14d;--blue:#8fb0ff}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#000;color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
-.w{max-width:1120px;margin:auto;padding:0 20px}html[lang=en] .pt,html[lang=pt-PT] .en{display:none!important}
-header{display:flex;align-items:center;gap:12px;padding:18px 0;font-weight:600;font-size:19px}header img{width:38px}header button{margin-left:auto}
-button,.b{font:600 16px/1.2 inherit;font-family:inherit;color:var(--ink);background:#151517;border:1px solid var(--line);border-radius:10px;padding:13px 20px;text-decoration:none;display:inline-block;cursor:pointer}
-.b.p{background:#fff;color:#000;border-color:#fff}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-h1{font-size:clamp(36px,6vw,66px);line-height:1.06;letter-spacing:-.03em;margin:54px 0 18px;max-width:15ch;text-wrap:balance}
-h2{font-size:30px;line-height:1.2;letter-spacing:-.015em;margin:0 0 14px}p{margin:0 0 14px;max-width:62ch}.lead{font-size:20px;color:#d6d6da}.mute{color:var(--mute);font-size:15px}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 12px}.shot{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px}
-section{padding:64px 0 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}ul{padding-left:20px;margin:0}li{margin:8px 0}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:15px}
-.ok{color:#8ee0a6}.mid{color:var(--amber)}.no{color:#ff9a9c}a{color:var(--blue)}footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 46px}
-@media(max-width:760px){.two{grid-template-columns:1fr;gap:24px}h1{margin-top:30px}section{padding-top:48px}}
-</style>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FixtureSmith","url":"https://jferreira482.github.io/FixtureSmith/","description":"Free app to make and convert lighting fixture personalities for Avolites Titan (.d4), grandMA2 (.xml), grandMA3 (.gdtf) and ChamSys MagicQ. Works offline.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, macOS, Android, iOS","downloadUrl":"https://github.com/jferreira482/FixtureSmith/releases/latest","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
 </head>
 <body><div class="w">
-<header><img src="img/icon.svg" alt="">FixtureSmith<button id="lang" lang="pt">Português</button></header>
+<header><img src="img/icon.svg" alt="">FixtureSmith<a class="b lang" data-lang="pt" lang="pt" hreflang="pt" href="pt/">Português</a></header>
 <main>
-<h1><span class="en">Make a fixture once. Save it for four consoles.</span><span class="pt">Crie o aparelho uma vez. Guarde-o para quatro consolas.</span></h1>
-<p class="lead"><span class="en">A free app that makes and converts fixture personalities for Avolites Titan, grandMA2, grandMA3 and ChamSys MagicQ. It works without internet.</span><span class="pt">Uma app gratuita que cria e converte personalidades para Avolites Titan, grandMA2, grandMA3 e ChamSys MagicQ. Funciona sem internet.</span></p>
-<div class="row"><a class="b p" data-to="exe" href="#"><span class="en">Download for Windows</span><span class="pt">Descarregar para Windows</span></a><a class="b" href="app/"><span class="en">Open in the browser</span><span class="pt">Abrir no navegador</span></a><a class="b" id="coffee" href="#" hidden><span class="en">Buy me a coffee</span><span class="pt">Pagar um café</span></a></div>
-<p class="mute"><span class="en">Beta. Windows 10 or 11, nothing to install. The file is not signed, so Windows may show a warning.</span><span class="pt">Versão beta. Windows 10 ou 11, sem instalação. O ficheiro não está assinado, por isso o Windows pode mostrar um aviso.</span></p>
-<p style="max-width:none;margin-top:34px"><img class="shot en" src="img/app.png" width="1920" height="1350" alt="Channel map of a 23-channel LED wash, with the colour macro ranges open for editing"><img class="shot pt" src="img/app-pt.png" width="1920" height="1350" alt="Mapa de canais de um wash LED de 23 canais, com as faixas da macro de cor abertas para editar"></p>
+<h1>Make a fixture once. Save it for four consoles.</h1>
+<p class="lead">A free app that makes and converts fixture personalities for Avolites Titan, grandMA2, grandMA3 and ChamSys MagicQ. It works without internet.</p>
+<div class="row"><a class="b p" data-to="exe" href="https://github.com/jferreira482/FixtureSmith/releases/latest/download/FixtureSmith.exe">Download for Windows</a><a class="b" href="app/">Open in the browser</a><a class="b" id="coffee" href="#" hidden>Buy me a coffee</a></div>
+<p class="mute">Beta. Windows 10 or 11, nothing to install. The file is not signed, so Windows may show a warning.</p>
+<p style="max-width:none;margin-top:34px"><img class="shot" src="img/app.png" width="1920" height="1350" alt="Channel map of a 23-channel LED wash, with the colour macro ranges open for editing"></p>
 
-<section class="two"><div><h2><span class="en">Start from what you have</span><span class="pt">Comece pelo que tem</span></h2>
-<ul class="en"><li>A template, for common spots, washes, beams and PARs.</li><li>A channel list, typed in English or Portuguese.</li><li>A form, for fixtures with several modes or many pixels.</li><li>A scanned manual, in the Windows app. It gives you a first draft to check against the page.</li></ul>
-<ul class="pt"><li>Um modelo, para os spots, washes, beams e PARs mais comuns.</li><li>Uma lista de canais, escrita em português ou inglês.</li><li>Um formulário, para aparelhos com vários modos ou muitos píxeis.</li><li>Um manual digitalizado, na app de Windows. Dá-lhe um rascunho para comparar com a página.</li></ul></div>
-<div><img class="shot en" src="img/custom.png" width="1350" height="1230" loading="lazy" alt="Form to make a fixture with its modes and instances"><img class="shot pt" src="img/custom-pt.png" width="1350" height="1230" loading="lazy" alt="Formulário para criar um aparelho com os modos e as instâncias"></div></section>
-
-<section class="two"><div><h2><span class="en">Already have it for another console?</span><span class="pt">Já o tem para outra consola?</span></h2>
-<p class="en">Open the .d4, .xml or .gdtf and save it for the desk you are on tonight. Modes, channels, zones, ranges, colours, default and Locate values carry over. Palettes, macros and gobo images do not.</p>
-<p class="pt">Abra o .d4, .xml ou .gdtf e guarde-o para a mesa que vai usar hoje. Passam os modos, os canais, as zonas, as faixas, as cores e os valores de início e de Locate. Não passam paletas, macros nem imagens de gobos.</p></div>
-<div><img class="shot en" src="img/convert.png" width="1350" height="930" loading="lazy" alt="Convert panel, where you choose the file to open"><img class="shot pt" src="img/convert-pt.png" width="1350" height="930" loading="lazy" alt="Painel Converter, onde se escolhe o ficheiro a abrir"></div></section>
-
-<section id="community"><h2><span class="en">Personalities from other lighting people</span><span class="pt">Personalidades de outros iluminadores</span></h2>
-<p><span class="en">Open Community in the app, search by make, model or channels, and save the fixture for your console. Made one yourself? Share it: GitHub checks the file, and it appears in the list once approved.</span><span class="pt">Abra Comunidade na app, procure por marca, modelo ou canais e guarde o aparelho para a sua consola. Fez um? Partilhe-o: o GitHub verifica o ficheiro e ele aparece na lista depois de aprovado.</span></p>
-<p class="mute"><span class="en">Seeing the list needs internet. Sharing needs a free GitHub account. Never share files from the official libraries.</span><span class="pt">Ver a lista precisa de internet. Partilhar precisa de uma conta gratuita no GitHub. Nunca partilhe ficheiros das bibliotecas oficiais.</span></p></section>
-
-<section id="install"><h2><span class="en">On a Mac, phone or tablet</span><span class="pt">No Mac, no telemóvel ou no tablet</span></h2>
-<p><span class="en"><a href="app/">Open the app in the browser</a> and install it. It gets its own icon and opens without internet.</span><span class="pt"><a href="app/">Abra a app no navegador</a> e instale-a. Fica com ícone próprio e abre sem internet.</span></p>
-<ul class="en"><li><b>Android, or Chrome and Edge on a Mac:</b> press Install at the top of the app.</li><li><b>iPhone and iPad:</b> in Safari, press Share, then Add to Home Screen.</li><li><b>Safari on a Mac:</b> File menu, then Add to Dock. Needs macOS Sonoma or later.</li></ul>
-<ul class="pt"><li><b>Android, ou Chrome e Edge no Mac:</b> carregue em Instalar, no topo da app.</li><li><b>iPhone e iPad:</b> no Safari, carregue em Partilhar e depois em Adicionar ao ecrã principal.</li><li><b>Safari no Mac:</b> menu Ficheiro e depois Adicionar à Dock. Precisa do macOS Sonoma ou mais recente.</li></ul>
-<p class="mute" style="margin-top:14px"><span class="en">It makes, converts and saves the same files as the Windows app. Reading scanned manuals is only in the Windows app.</span><span class="pt">Cria, converte e guarda os mesmos ficheiros que a app de Windows. A leitura de manuais digitalizados só existe na app de Windows.</span></p></section>
-
-<section><h2><span class="en">What has been tested</span><span class="pt">O que já foi testado</span></h2>
-<div class="tw"><table><thead><tr><th><span class="en">Console</span><span class="pt">Consola</span></th><th><span class="en">File</span><span class="pt">Ficheiro</span></th><th><span class="en">Status</span><span class="pt">Estado</span></th></tr></thead><tbody>
-<tr><td>Avolites Titan</td><td>.d4</td><td class="ok"><span class="en">Used on a console with real fixtures</span><span class="pt">Usado numa consola com aparelhos reais</span></td></tr>
-<tr><td>grandMA2</td><td>.xml</td><td class="mid"><span class="en">Checked in onPC only</span><span class="pt">Verificado só no onPC</span></td></tr>
-<tr><td>ChamSys MagicQ</td><td>.gdtf</td><td class="mid"><span class="en">Checked in MagicQ PC only</span><span class="pt">Verificado só no MagicQ PC</span></td></tr>
-<tr><td>grandMA3</td><td>.gdtf</td><td class="mid"><span class="en">Checked in onPC only</span><span class="pt">Verificado só no onPC</span></td></tr></tbody></table></div>
-<p style="margin-top:18px"><span class="en">Always try a personality with the real fixture before a show, then <a data-to="issues" href="#">tell us how it went</a>.</span><span class="pt">Teste sempre a personalidade com o aparelho real antes de um espetáculo, e depois <a data-to="issues" href="#">conte como correu</a>.</span></p></section>
-</main>
-<footer class="mute"><p><span class="en">Free software under the GPL-3.0 licence, with no warranty. <a data-to="code" href="#">Source code</a></span><span class="pt">Software livre com licença GPL-3.0, sem garantia. <a data-to="code" href="#">Código</a></span></p>
-<p style="margin:0"><span class="en">Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.</span><span class="pt">Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</span></p>
-<p id="count" style="margin:1em 0 0" hidden><span class="en">This page counts visits and clicks on its main buttons with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies. The app itself counts nothing.</span><span class="pt">Esta página conta as visitas e os cliques nos botões principais com o <a href="https://www.goatcounter.com/">GoatCounter</a>, sem cookies. A app não conta nada.</span></p></footer>
+<section class="two"><div><h2>Start from what you have</h2>
+<ul><li>A template, for common spots, washes, beams and PARs.</li><li>A channel list, typed in English or Portuguese.</li><li>A form, for fixtures with several modes or many pixels.</li><li>A scanned manual, in the Windows app. It gives you a first draft to check against the page.</li></ul>
 </div>
-<script>
-const COFFEE='https://ko-fi.com/Q8B72CLMP4';
-const GOAT='jferreira482'; // GoatCounter site code. Empty: nothing is counted or sent
-const g=/^([\w-]+)\.github\.io$/.exec(location.hostname),repo=g?'https://github.com/'+g[1]+'/'+location.pathname.split('/')[1]:'..';
-const TO={exe:repo+'/releases/latest/download/FixtureSmith.exe',issues:repo+'/issues/new/choose',code:repo};
-document.querySelectorAll('[data-to]').forEach(a=>a.href=TO[a.dataset.to]);
-if(COFFEE){const c=document.getElementById('coffee');c.href=COFFEE;c.hidden=false}
-const L=document.getElementById('lang'),set=pt=>{document.documentElement.lang=pt?'pt-PT':'en';L.textContent=pt?'English':'Português';L.lang=pt?'en':'pt';document.title=pt?'FixtureSmith: personalidades para quatro consolas':'FixtureSmith: fixture personalities for four consoles'};
-let s;try{s=localStorage.getItem('fixturesmith.lang')}catch(e){}
-set(s?s==='pt':/^pt/i.test(navigator.language));
-L.onclick=()=>{const pt=document.documentElement.lang==='en';set(pt);try{localStorage.setItem('fixturesmith.lang',pt?'pt':'en')}catch(e){}};
-if(GOAT){
-document.getElementById('count').hidden=false;
-let skip=!g||navigator.webdriver||window!==parent;try{if(location.hash==='#dontcount')localStorage.setItem('fixturesmith.dontcount','1');if(localStorage.getItem('fixturesmith.dontcount'))skip=true}catch(e){}
-const hit=(p,t,e)=>{if(skip)return;const q=new URLSearchParams({p,t,rnd:Math.random().toString(36).slice(2,7)});if(e)q.set('e','true');else if(document.referrer&&!document.referrer.startsWith(location.origin))q.set('r',document.referrer);const u='https://'+GOAT+'.goatcounter.com/count?'+q;try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch(x){}new Image().src=u};
-const first=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',first);hit('/','Home')};
-document.addEventListener('visibilitychange',first);first();
-const on=(q,p,t)=>document.querySelectorAll(q).forEach(a=>{for(const n of ['click','auxclick'])a.addEventListener(n,ev=>{if(ev.button<2)hit(p,t,true)})});
-on('[data-to=exe]','download','Download for Windows');on('a[href="app/"]','open-app','Open in the browser');on('#coffee','coffee','Buy me a coffee');
-}
-</script>
+<div><img class="shot" src="img/custom.png" width="1350" height="1230" loading="lazy" alt="Form to make a fixture with its modes and instances"></div></section>
+
+<section class="two"><div><h2>Already have it for another console?</h2>
+<p>Open the .d4, .xml or .gdtf and save it for the desk you are on tonight. Modes, channels, zones, ranges, colours, default and Locate values carry over. Palettes, macros and gobo images do not.</p>
+<p><a href="avolites-to-grandma3/">How to convert an Avolites .d4 for grandMA3</a></p>
+</div>
+<div><img class="shot" src="img/convert.png" width="1350" height="930" loading="lazy" alt="Convert panel, where you choose the file to open"></div></section>
+
+<section id="community"><h2>Personalities from other lighting people</h2>
+<p>Open Community in the app, search by make, model or channels, and save the fixture for your console. Made one yourself? Share it: GitHub checks the file, and it appears in the list once approved.</p>
+<p class="mute">Seeing the list needs internet. Sharing needs a free GitHub account. Never share files from the official libraries.</p></section>
+
+<section id="install"><h2>On a Mac, phone or tablet</h2>
+<p><a href="app/">Open the app in the browser</a> and install it. It gets its own icon and opens without internet.</p>
+<ul><li><b>Android, or Chrome and Edge on a Mac:</b> press Install at the top of the app.</li><li><b>iPhone and iPad:</b> in Safari, press Share, then Add to Home Screen.</li><li><b>Safari on a Mac:</b> File menu, then Add to Dock. Needs macOS Sonoma or later.</li></ul>
+<p class="mute" style="margin-top:14px">It makes, converts and saves the same files as the Windows app. Reading scanned manuals is only in the Windows app.</p></section>
+
+<section><h2>What has been tested</h2>
+<div class="tw"><table><thead><tr><th>Console</th><th>File</th><th>Status</th></tr></thead><tbody>
+<tr><td>Avolites Titan</td><td>.d4</td><td class="ok">Used on a console with real fixtures</td></tr>
+<tr><td>grandMA2</td><td>.xml</td><td class="mid">Checked in onPC only</td></tr>
+<tr><td>ChamSys MagicQ</td><td>.gdtf</td><td class="mid">Checked in MagicQ PC only</td></tr>
+<tr><td>grandMA3</td><td>.gdtf</td><td class="mid">Checked in onPC only</td></tr></tbody></table></div>
+<p style="margin-top:18px">Always try a personality with the real fixture before a show, then <a data-to="issues" href="https://github.com/jferreira482/FixtureSmith/issues/new/choose">tell us how it went</a>.</p></section>
+</main>
+<footer class="mute"><p>Free software under the GPL-3.0 licence, with no warranty. <a data-to="code" href="https://github.com/jferreira482/FixtureSmith">Source code</a></p>
+<p style="margin:0">Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.</p>
+<p id="count" style="margin:1em 0 0" hidden>This page counts visits and clicks on its main buttons with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies. The app itself counts nothing.</p></footer>
+</div>
+<script src="site.js"></script>
 </body></html>
