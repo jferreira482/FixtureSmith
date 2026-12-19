@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Convert Avolites .d4 to grandMA3 (GDTF), free | FixtureSmith</title>
+<meta name="description" content="How to convert an Avolites Titan .d4 personality to a .gdtf for grandMA3 with a free app: the steps, what carries over, and what has been tested.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jferreira482.github.io/FixtureSmith/avolites-to-grandma3/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jferreira482.github.io/FixtureSmith/avolites-to-grandma3/">
+<meta property="og:title" content="Convert Avolites .d4 to grandMA3 (GDTF), free | FixtureSmith"><meta property="og:description" content="How to convert an Avolites Titan .d4 personality to a .gdtf for grandMA3 with a free app: the steps, what carries over, and what has been tested.">
+<meta property="og:image" content="https://jferreira482.github.io/FixtureSmith/img/app.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../img/icon.svg">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body><div class="w">
+<header><a class="home" href="../"><img src="../img/icon.svg" alt="">FixtureSmith</a></header>
+<main>
+<h1 class="long">Convert an Avolites .d4 personality for grandMA3</h1>
+<p class="lead">FixtureSmith opens the Avolites Titan .d4 file and saves it as a .gdtf that you import in grandMA3. It is free and runs in the browser or on Windows.</p>
+<div class="row"><a class="b p" href="../app/">Open in the browser</a><a class="b" data-to="exe" href="https://github.com/jferreira482/FixtureSmith/releases/latest/download/FixtureSmith.exe">Download for Windows</a></div>
+<p class="mute">Beta. The grandMA3 files were checked in grandMA3 onPC 2.5.1, not yet on a console with real fixtures. Try yours with the real fixture before a show.</p>
+
+<section><h2>Before you convert</h2>
+<p>Look for the fixture in the grandMA3 library and on <a href="https://gdtf-share.com/">GDTF Share</a> first. A file from the manufacturer is usually the better start. Converting helps when there is none, or when your .d4 has a mode or ranges you made yourself.</p></section>
+
+<section><h2>Convert the file</h2>
+<ol><li>Open FixtureSmith and press <b>Convert</b>.</li>
+<li>Choose the .d4 file. A .zip with the file inside works too.</li>
+<li>Compare the channels with the fixture manual. If the app lists points to check above <b>Export</b>, go through them.</li>
+<li>Under <b>Export</b>, choose <b>grandMA3 (.gdtf)</b> and press <b>Save for grandMA3</b>.</li></ol></section>
+
+<section><h2>Import it in grandMA3</h2>
+<ol><li>Copy the .gdtf to <code>grandMA3\gma3_library\fixturetypes</code> on a USB stick.</li>
+<li>On the console, open Patch, then Fixture Types, and import it.</li>
+<li>Patch one fixture and try the dimmer, the colours, the movement and each range.</li></ol></section>
+
+<section><h2>What carries over</h2>
+<div class="tw"><table><thead><tr><th>In the .d4</th><th>In grandMA3</th></tr></thead><tbody>
+<tr><td>Modes, channels and zones</td><td class="ok">Yes</td></tr>
+<tr><td>Ranges and colours</td><td class="ok">Yes</td></tr>
+<tr><td>Default and Locate values</td><td class="ok">Yes</td></tr>
+<tr><td>Palettes and macros</td><td class="no">No</td></tr>
+<tr><td>Gobo images</td><td class="no">No</td></tr></tbody></table></div></section>
+
+<section><h2>Questions</h2>
+<h3>Can I go from grandMA3 to Avolites?</h3><p>Yes. Open the .gdtf and choose Avolites Titan (.d4) under Export. Copy the file to <code>Documents\Titan\Personalities</code> and restart Titan.</p>
+<h3>Does it convert show files?</h3><p>No. It converts fixture personalities only, not shows, cues or patches.</p>
+<h3>Is my file uploaded?</h3><p>No. It is converted on your device. A fixture is sent only if you choose to share it with the Community.</p>
+<h3>Does it work for grandMA2 and MagicQ?</h3><p>Yes. From the same .d4 you can also save an .xml for grandMA2 and a .gdtf for ChamSys MagicQ, or all of them at once. <a href="../">See everything FixtureSmith does</a>.</p>
+<p style="margin-top:26px">Tried it on a console? <a data-to="issues" href="https://github.com/jferreira482/FixtureSmith/issues/new/choose">Tell us how it went</a>.</p></section>
+</main>
+<footer class="mute"><p>Free software under the GPL-3.0 licence, with no warranty. <a data-to="code" href="https://github.com/jferreira482/FixtureSmith">Source code</a></p>
+<p style="margin:0">Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.</p>
+<p id="count" style="margin:1em 0 0" hidden>This page counts visits and clicks on its main buttons with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies. The app itself counts nothing.</p></footer>
+</div>
+<script src="../site.js"></script>
+</body></html>
