@@ -44,7 +44,7 @@ Open the [web app](https://jferreira482.github.io/FixtureSmith/app/) and install
 | Windows 11 | Tested |
 | iPhone | Tested, also without internet |
 | Mac, Chrome | Tested without internet |
-| Android | **Not tested yet** |
+| Android | Tested, also without internet |
 
 ## Community personalities
 
