@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  FixtureSmith - lighting fixture personalities for Avolites Titan, grandMA2, grandMA3 and ChamSys MagicQ
+  FixtureSmith - lighting fixture personalities for Avolites Titan, grandMA2, dot2, grandMA3 and ChamSys MagicQ
   Copyright (C) 2026 the FixtureSmith author
   Free software under the GNU General Public License, version 3 or later. It comes with ABSOLUTELY NO WARRANTY. See LICENSE.
   SPDX-License-Identifier: GPL-3.0-or-later
@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <title>FixtureSmith</title>
-<meta name="description" content="Create and convert lighting fixture personalities for Avolites Titan, grandMA2, grandMA3 and ChamSys MagicQ.">
+<meta name="description" content="Create and convert lighting fixture personalities for Avolites Titan, grandMA2, dot2, grandMA3 and ChamSys MagicQ.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22q%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%23ffe08a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff9426%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%23a9c4ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233f6bff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2256%22%2F%3E%3Cpath%20d%3D%22M50%2054a12%2012%200%200%201%2012-12h30v172H62a12%2012%200%200%201-12-12Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M98%2062%20214%2042v78L98%2092Z%22%20fill%3D%22url(%23q)%22%2F%3E%3Cpath%20d%3D%22M98%20130l78-12v58l-78-18Z%22%20fill%3D%22url(%23f)%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -134,7 +134,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 <div class="side">
 <section><h2 id="isst">Verificação</h2><ul id="issues"></ul></section>
 <section><h2>Exportar</h2>
-<label style="margin-top:12px">Consola<select id="con"><option value="titan">Avolites Titan (.d4)</option><option value="ma2">grandMA2 (.xml)</option><option value="ma3">grandMA3 (.gdtf)</option><option value="cham">ChamSys MagicQ (.gdtf)</option><option value="all">Todas as consolas</option></select></label>
+<label style="margin-top:12px">Consola<select id="con"><option value="titan">Avolites Titan (.d4)</option><option value="ma2">grandMA2 (.xml)</option><option value="dot2">dot2 (.xml)</option><option value="ma3">grandMA3 (.gdtf)</option><option value="cham">ChamSys MagicQ (.gdtf)</option><option value="all">Todas as consolas</option></select></label>
 <button class="p" id="gen">Guardar</button>
 <p class="mute" id="how" style="margin-top:12px"></p>
 <p id="exst" role="status" style="margin-top:10px;font-size:15px"></p>
@@ -144,7 +144,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 </section>
 </div>
 </main>
-<footer class="foot"><p>Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.</p><p>Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</p><p>Software livre, licença GPL-3.0, sem qualquer garantia.</p><p id="links"></p></footer>
+<footer class="foot"><p>Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, a dot2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.</p><p>Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</p><p>Software livre, licença GPL-3.0, sem qualquer garantia.</p><p id="links"></p></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
 <div class="row" style="justify-content:space-between"><h2 id="dt">Começar um aparelho</h2><button id="close">Fechar</button></div>
@@ -172,7 +172,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 <label style="margin-top:12px">Modo a ler<input id="modetxt" placeholder="Vazio: lê todos os modos. Por exemplo, 16 canais" autocomplete="off"></label>
 <button class="p" id="rd" style="margin-top:14px">Ler o manual</button> <button id="rdx" hidden>Parar</button>
 <div id="rev" hidden></div></div></div>
-<div data-pane="fil"><p>Abra uma personalidade da Avolites, do grandMA2 ou do grandMA3 e guarde-a para outra consola. Passam os modos, os canais, as zonas, as faixas, as cores e os valores de início e de Locate. Não passam paletas, macros nem imagens de gobos.</p><label style="margin-top:14px">Ficheiro .d4, .xml, .xmlp, .gdtf ou .zip<input type="file" id="file" multiple></label><p class="mute">O grandMA2 tem um ficheiro por modo. Escolha todos os do mesmo aparelho para os juntar.</p></div>
+<div data-pane="fil"><p>Abra uma personalidade da Avolites, do grandMA2, da dot2 ou do grandMA3 e guarde-a para outra consola. Passam os modos, os canais, as zonas, as faixas, as cores e os valores de início e de Locate. Não passam paletas, macros nem imagens de gobos.</p><label style="margin-top:14px">Ficheiro .d4, .xml, .xmlp, .gdtf ou .zip<input type="file" id="file" multiple></label><p class="mute">O grandMA2 e a dot2 têm um ficheiro por modo. Escolha todos os do mesmo aparelho para os juntar.</p></div>
 <p id="st" role="status" style="margin-top:14px"></p>
 </dialog>
 
@@ -252,10 +252,10 @@ const E={"Comunidade":"Community",
 "Vazio: lê todos os modos. Por exemplo, 16 canais":"Empty: reads every mode. For example, 16 channels",
 "Ler o manual":"Read the manual",
 "Parar":"Stop",
-"Abra uma personalidade da Avolites, do grandMA2 ou do grandMA3 e guarde-a para outra consola. Passam os modos, os canais, as zonas, as faixas, as cores e os valores de início e de Locate. Não passam paletas, macros nem imagens de gobos.":"Open an Avolites, grandMA2 or grandMA3 personality and save it for another console. Modes, channels, zones, ranges, colours, default and Locate values carry over. Palettes, macros and gobo images do not.",
+"Abra uma personalidade da Avolites, do grandMA2, da dot2 ou do grandMA3 e guarde-a para outra consola. Passam os modos, os canais, as zonas, as faixas, as cores e os valores de início e de Locate. Não passam paletas, macros nem imagens de gobos.":"Open an Avolites, grandMA2, dot2 or grandMA3 personality and save it for another console. Modes, channels, zones, ranges, colours, default and Locate values carry over. Palettes, macros and gobo images do not.",
 "Ficheiro .d4, .xml, .xmlp, .gdtf ou .zip":".d4, .xml, .xmlp, .gdtf or .zip file",
-"O grandMA2 tem um ficheiro por modo. Escolha todos os do mesmo aparelho para os juntar.":"grandMA2 has one file per mode. Select all the files of the same fixture to join them.",
-"Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.":"Beta version. Confirmed on a console: Avolites Titan. grandMA2, grandMA3 and ChamSys MagicQ were checked in the makers' PC software.",
+"O grandMA2 e a dot2 têm um ficheiro por modo. Escolha todos os do mesmo aparelho para os juntar.":"grandMA2 and dot2 have one file per mode. Select all the files of the same fixture to join them.",
+"Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, a dot2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.":"Beta version. Confirmed on a console: Avolites Titan. grandMA2, dot2, grandMA3 and ChamSys MagicQ were checked in the makers' PC software.",
 "Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.":"Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.",
 "Pagar um café ao autor":"Buy the author a coffee",
 "Código e versões novas":"Source code and new versions",
@@ -482,6 +482,7 @@ const E={"Comunidade":"Community",
 "Dividir em partes iguais":"Split into equal parts",
 "Número de partes":"Number of parts",
 "Copie o ficheiro .d4 para a pasta Documentos\\Titan\\Personalities e reinicie o Titan. O aparelho aparece no Patch, dentro do fabricante.":"Copy the .d4 file to the Documents\\Titan\\Personalities folder and restart Titan. The fixture appears in Patch, under its manufacturer.",
+"É um ficheiro por modo, como na biblioteca da MA. Copie o .xml para a pasta library da dot2 (no onPC ou em dot2\\library na pen). Depois, em Setup, Patch & Fixture Schedule, toque em Add New Fixtures e em Select other, e escolha-o.":"There is one file per mode, as in the MA library. Copy the .xml to the dot2 library folder (on onPC, or dot2\\library on a USB stick). Then, in Setup, Patch & Fixture Schedule, tap Add New Fixtures and Select other, and choose it.",
 "É um ficheiro por modo, como na biblioteca da MA. Copie o .xml para a pasta library do grandMA2 (no onPC ou em gma2\\library na pen). Depois, em Setup, Patch & Fixture Schedule, importe-o em Fixture Types.":"There is one file per mode, as in the MA library. Copy the .xml to the grandMA2 library folder (on onPC, or gma2\\library on a USB stick). Then, in Setup, Patch & Fixture Schedule, import it under Fixture Types.",
 "Na pen, copie o .gdtf para grandMA3\\gma3_library\\fixturetypes. Na consola, abra o Patch, Fixture Types, e importe-o.":"On a USB stick, copy the .gdtf to grandMA3\\gma3_library\\fixturetypes. On the console, open Patch, Fixture Types, and import it.",
 "Precisa do MagicQ 1.8.4.4 ou mais recente. Copie o .gdtf para a pen, abra Setup, File Manager, USB Drive, e escolha o ficheiro. Se tiver vários modos, o MagicQ pergunta qual quer; repita para os outros. Aparece no Patch com \"G-\" antes do nome do modo.":"Needs MagicQ 1.8.4.4 or later. Copy the .gdtf to a USB stick, open Setup, File Manager, USB Drive, and pick the file. If it has several modes, MagicQ asks which one you want; repeat for the others. It appears in Patch with \"G-\" before the mode name.",
@@ -584,7 +585,7 @@ const E={"Comunidade":"Community",
 ". Pode escolher outra consola.":". You can pick another console.",
 "a confirmar na verificação.":"to check, listed under Check.",
 "Nada a confirmar.":"Nothing to check.",
-"Não foi possível abrir. Escolha um .d4 da Avolites, um .xml ou .xmlp do grandMA2, ou um .gdtf do grandMA3.":"Could not open it. Choose an Avolites .d4, a grandMA2 .xml or .xmlp, or a grandMA3 .gdtf.",
+"Não foi possível abrir. Escolha um .d4 da Avolites, um .xml ou .xmlp do grandMA2 ou da dot2, ou um .gdtf do grandMA3.":"Could not open it. Choose an Avolites .d4, a grandMA2 or dot2 .xml or .xmlp, or a grandMA3 .gdtf.",
 "Nova faixa":"New range",
 "Novo canal":"New channel",
 "Copiado":"Copied",
@@ -1255,6 +1256,7 @@ function chamsys(){
 const OUT={
  titan:{n:'Avolites Titan',x:d4,f:()=>gn(fx.maker.trim()||MK)+'_'+gn(fx.name||_t('Aparelho'))+'.d4',h:_t('Copie o ficheiro .d4 para a pasta Documentos\\Titan\\Personalities e reinicie o Titan. O aparelho aparece no Patch, dentro do fabricante.')},
  ma2:{n:'grandMA2',x:asCmy(ma2),f:()=>low(fx.maker.trim()||MK)+'@'+low(fx.name||_t('Aparelho'))+'@'+low(modeName())+'.xml',h:_t('É um ficheiro por modo, como na biblioteca da MA. Copie o .xml para a pasta library do grandMA2 (no onPC ou em gma2\\library na pen). Depois, em Setup, Patch & Fixture Schedule, importe-o em Fixture Types.')},
+ dot2:{n:'dot2',x:asCmy(ma2),f:()=>OUT.ma2.f(),h:_t('É um ficheiro por modo, como na biblioteca da MA. Copie o .xml para a pasta library da dot2 (no onPC ou em dot2\\library na pen). Depois, em Setup, Patch & Fixture Schedule, toque em Add New Fixtures e em Select other, e escolha-o.')},
  ma3:{n:'grandMA3',x:asCmy(gdtf),f:()=>gn(fx.maker.trim()||MK)+'@'+gn(fx.name||_t('Aparelho'))+'.gdtf',h:_t('Na pen, copie o .gdtf para grandMA3\\gma3_library\\fixturetypes. Na consola, abra o Patch, Fixture Types, e importe-o.')},
  cham:{n:'ChamSys MagicQ',x:asCmy(chamsys),f:()=>gn(fx.maker.trim()||MK)+'@'+gn(fx.name||_t('Aparelho'))+'.gdtf',h:_t('Precisa do MagicQ 1.8.4.4 ou mais recente. Copie o .gdtf para a pen, abra Setup, File Manager, USB Drive, e escolha o ficheiro. Se tiver vários modos, o MagicQ pergunta qual quer; repita para os outros. Aparece no Patch com "G-" antes do nome do modo.')}
 };
@@ -1287,7 +1289,7 @@ async function unzip(b,want,all){const got=[];
  return all?got:null;
 }
 async function filesOf(k){
- if(k!=='ma2')return[[OUT[k].f(),await fileOf(k)]];
+ if(k!=='ma2'&&k!=='dot2')return[[OUT[k].f(),await fileOf(k)]];
  const nm=modeNames();return allModes().map((_,i)=>inMode(i,()=>{fx.mode=nm[i];return[OUT.ma2.f(),'\ufeff'+OUT.ma2.x()]}));
 }
 async function fileOf(k){
@@ -1321,7 +1323,7 @@ async function save(){
  try{
   const data=await bundle(),f=zipName();
   await dl.save({filename:f,data});
-  st.textContent='Guardado. Extraia '+f+' e use '+(con==='all'?'a pasta de cada consola.':con==='ma2'&&fx.modes.length>1?'os ficheiros .xml, um por modo.':'o ficheiro '+OUT[con].f()+'.');
+  st.textContent='Guardado. Extraia '+f+' e use '+(con==='all'?'a pasta de cada consola.':(con==='ma2'||con==='dot2')&&fx.modes.length>1?'os ficheiros .xml, um por modo.':'o ficheiro '+OUT[con].f()+'.');
  }catch(e){st.textContent=e?.code==='declined'?'Cancelou a gravação. O aparelho continua aqui.':'Não foi possível guardar. Tente de novo ou copie o XML.'}
 }
 
@@ -1914,7 +1916,7 @@ async function openFile(files){
   const f=a[0].f||joinModes({id:uuid(),name:a[0].name,maker:a[0].maker},a.flatMap(x=>x.list));if(/^gen[eé]rico$/i.test(f.maker))f.maker='';if(!f.ch?.length)throw 0;
   load(f);con=DEST[a[0].src];$('con').value=con;soft();
   const n=checkAll().flat().filter(x=>!/sem descrição|no description/.test(x.t)).length;$('exst').textContent=_t('Aberto de ')+OUT[a[0].src].n+_t(', para guardar em ')+OUT[con].n+_t('. Pode escolher outra consola. ')+(n?n+(n>1?_t(' pontos'):_t(' ponto'))+_t(' a confirmar na verificação.'):_t('Nada a confirmar.'));
- }catch(e){window.lastErr=e;$('st').textContent=_t('Não foi possível abrir. Escolha um .d4 da Avolites, um .xml ou .xmlp do grandMA2, ou um .gdtf do grandMA3.')}
+ }catch(e){window.lastErr=e;$('st').textContent=_t('Não foi possível abrir. Escolha um .d4 da Avolites, um .xml ou .xmlp do grandMA2 ou da dot2, ou um .gdtf do grandMA3.')}
  finally{$('file').value=''}
 }
 
@@ -2026,7 +2028,7 @@ $('map').addEventListener('dragend',()=>{drag=-1;clearDrop()});
 
 function start(d){
  if(!valid(d?.fx)){try{d=JSON.parse(localStorage.getItem('fixturesmith.v1'))}catch(e){d=null}}
- if(valid(d?.fx)){fx=fixUp(d.fx);sel=+d.sel||0;con=/^(titan|ma2|ma3|cham|all)$/.test(d.con)?d.con:'titan'}
+ if(valid(d?.fx)){fx=fixUp(d.fx);sel=+d.sel||0;con=/^(titan|ma2|dot2|ma3|cham|all)$/.test(d.con)?d.con:'titan'}
  tv=fx.ch[sel]?dv(fx.ch[sel]):0;draw();
  if(d?.list){open('lst');$('list').value=d.list}
 }

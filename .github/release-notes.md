@@ -1,3 +1,13 @@
+**New in 0.9.4: MA dot2**
+
+- **Make a personality for the dot2.** Choose dot2 in the console list, or save for all consoles at once.
+- **Convert from the dot2.** Open its library files (.xml and .xmlp) and save them for Avolites Titan, grandMA2, grandMA3 or ChamSys MagicQ.
+- **On the console:** copy the file to dot2/library on a USB stick, then Setup, Patch & Fixture Schedule, Add New Fixtures, Select other.
+
+Checked in dot2 onPC 1.9, not yet on a real console. If you have a dot2, please [tell us how it went](https://github.com/jferreira482/FixtureSmith/issues/new/choose).
+
+---
+
 Download `FixtureSmith.exe` below and open it. There is nothing to install. GitHub built this file from the source code of this version.
 
 The file is not signed, so Windows may show a warning.

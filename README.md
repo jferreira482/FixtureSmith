@@ -1,6 +1,6 @@
 <p align="center"><img src="logo/logo-dark.png" alt="FixtureSmith" width="640"></p>
 
-<p align="center">Make and convert lighting fixture personalities for <b>Avolites Titan</b>, <b>grandMA2</b>, <b>grandMA3</b> and <b>ChamSys MagicQ</b>.<br>Free, offline, in English and Portuguese.</p>
+<p align="center">Make and convert lighting fixture personalities for <b>Avolites Titan</b>, <b>grandMA2</b>, <b>dot2</b>, <b>grandMA3</b> and <b>ChamSys MagicQ</b>.<br>Free, offline, in English and Portuguese.</p>
 
 <p align="center"><a href="../../releases/latest"><b>Download for Windows</b></a> · <a href="https://ko-fi.com/Q8B72CLMP4">Buy me a coffee</a> · <a href="#português">Português</a></p>
 
@@ -23,6 +23,7 @@ This is a **beta**. Always try a personality with the real fixture before a show
 |---|---|---|
 | Avolites Titan | `.d4` | Used on a real console with real fixtures |
 | grandMA2 | `.xml` | Checked in grandMA2 onPC, not on a console with fixtures |
+| dot2 | `.xml` | Checked in dot2 onPC 1.9, not on a console with fixtures |
 | ChamSys MagicQ | `.gdtf` | Checked in MagicQ PC 1.9.7.3, not on a console with fixtures |
 | grandMA3 | `.gdtf` | Checked in grandMA3 onPC 2.5.1, not on a console with fixtures |
 
@@ -56,6 +57,7 @@ Open **Community** in the app, search, open a fixture and save it for your conso
 |---|---|
 | Avolites Titan | `Documents\Titan\Personalities`, then restart Titan |
 | grandMA2 | `gma2\library` on a USB stick, then Setup, Patch & Fixture Schedule, Fixture Types, import. One file per mode |
+| dot2 | `dot2\library` on a USB stick, then Setup, Patch & Fixture Schedule, Add New Fixtures, Select other. One file per mode |
 | grandMA3 | `grandMA3\gma3_library\fixturetypes` on a USB stick, then Patch, Fixture Types, import |
 | ChamSys MagicQ | Any folder on a USB stick, then Setup, File Manager, USB Drive. Needs MagicQ 1.8.4.4 or later |
 
@@ -89,7 +91,7 @@ FixtureSmith is an independent project, not affiliated with Avolites, MA Lightin
 
 ## Português
 
-Cria e converte personalidades de aparelhos de iluminação para **Avolites Titan**, **grandMA2**, **grandMA3** e **ChamSys MagicQ**. É gratuito, funciona sem internet e está em português e inglês.
+Cria e converte personalidades de aparelhos de iluminação para **Avolites Titan**, **grandMA2**, **dot2**, **grandMA3** e **ChamSys MagicQ**. É gratuito, funciona sem internet e está em português e inglês.
 
 ![O mapa de canais e o editor](docs/img/app-pt.png)
 
@@ -106,7 +108,7 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 
 **Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo menos ler manuais digitalizados. [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
 
-**É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2, o grandMA3 e o MagicQ foram verificados no software para PC. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
+**É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2, a dot2, o grandMA3 e o MagicQ foram verificados no software para PC. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
 
 O FixtureSmith é gratuito. Se lhe poupou tempo numa montagem, pode [pagar-me um café no Ko-fi](https://ko-fi.com/Q8B72CLMP4).
 
