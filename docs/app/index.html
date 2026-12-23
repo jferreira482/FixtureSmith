@@ -242,7 +242,7 @@ const E={"Comunidade":"Community",
 "Nome ou fabricante":"Name or manufacturer",
 "Um canal por linha, pela ordem DMX":"One channel per line, in DMX order",
 "As funções são reconhecidas pelo nome, em português ou inglês. Os canais com o mesmo nome mantêm o que já editou.":"Functions are recognised by name, in English or Portuguese. Channels that keep their name keep your edits.",
-"Usar esta lista":"Use this list",
+"Usar esta lista":"Use this list","A abrir o PDF…":"Opening the PDF…","A procurar a tabela DMX, página":"Looking for the DMX table, page","A preparar a página":"Preparing page","Junte as páginas com a tabela DMX, em fotos, digitalizações ou PDF. São lidas neste aparelho, sem enviar nada para a internet. Da primeira vez, a app descarrega o leitor de texto (cerca de 9 MB) e depois funciona sem internet. Confirme depois cada canal com o manual: os que ficarem em dúvida vêm marcados.":"Add the pages with the DMX table, as photos, scans or PDF. They are read on this device and nothing is sent online. The first time, the app downloads the text reader (about 9 MB); after that it works without internet. Then check every channel against the manual: the doubtful ones are marked.","A preparar o leitor de texto…":"Getting the text reader ready…","Não foi possível descarregar o leitor de texto. Ligue-se à internet e tente outra vez: só é preciso da primeira vez.":"Could not download the text reader. Connect to the internet and try again: it is only needed the first time.","O PDF tem demasiadas páginas. Em Páginas, escreva só as da tabela DMX, por exemplo 12-14.":"The PDF has too many pages. In Pages, type only the ones with the DMX table, for example 12-14.",
 "A leitura de manuais só existe na app de Windows (.exe). Aqui, use Lista de canais e escreva um canal por linha.":"Reading manuals is only available in the Windows app (.exe). Here, use Channel list and type one channel per line.","Instalar":"Install","Guardado.":"Saved.","Gravação cancelada. O aparelho continua aqui.":"Saving was cancelled. Your fixture is still here.",
 "Junte as páginas com a tabela DMX, em fotos ou em PDF.":"Add the pages with the DMX table, as photos or PDF.",
 "Fotos ou PDF do manual":"Photos or PDF of the manual",
@@ -1462,11 +1462,13 @@ let sam=null,MAXI=6,shots=[],read=null,stop=null;
 // no .exe há um leitor de texto do Windows, só neste computador
 const LOC=(m=>m&&location.protocol==='file:'?'http://127.0.0.1:'+m[1]+'/'+m[2]+'/':null)(/^#srv=(\d+)\.([0-9a-f]{32})$/.exec(location.hash));
 if(LOC)fetch(LOC+'live').then(async r=>{const b=r.body.getReader();while(!(await b.read()).done);}).catch(()=>{});
-const here=()=>{const on=!!(sam||LOC);$('mansi').hidden=!on;$('manno').hidden=on;if(LOC)$('manhow').textContent=_t('Junte as páginas com a tabela DMX, em fotos, digitalizações ou PDF. São lidas neste computador, sem internet. Confirme depois cada canal com o manual: os que ficarem em dúvida vêm marcados.')};here();
+// na app web (com manifesto) o texto lê-se no próprio navegador, com o Tesseract
+const WEB=!LOC&&!!document.querySelector('link[rel=manifest]');
+const here=()=>{const on=!!(sam||LOC||WEB);$('mansi').hidden=!on;$('manno').hidden=on;if(LOC)$('manhow').textContent=_t('Junte as páginas com a tabela DMX, em fotos, digitalizações ou PDF. São lidas neste computador, sem internet. Confirme depois cada canal com o manual: os que ficarem em dúvida vêm marcados.');else if(WEB&&!sam)$('manhow').textContent=_t('Junte as páginas com a tabela DMX, em fotos, digitalizações ou PDF. São lidas neste aparelho, sem enviar nada para a internet. Da primeira vez, a app descarrega o leitor de texto (cerca de 9 MB) e depois funciona sem internet. Confirme depois cada canal com o manual: os que ficarem em dúvida vêm marcados.')};here();
 window.claude?.use?.('sample').then(async s=>{const l=s&&await s.limits();if(l?.images){sam=s;MAXI=l.images.maxCount||6;here()}}).catch(()=>{});
 const lib=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
-let pdfl;const pdfLib=()=>pdfl=pdfl||(async()=>{const u='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';await lib(u+'pdf.min.js');await lib(u+'pdf.worker.min.js');return window.pdfjsLib})().catch(e=>{pdfl=null;throw e});
-const toJpeg=(src,w,h)=>{const k=Math.min(1,(LOC?3600:2000)/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.88))};
+let pdfl;const pdfLib=()=>pdfl=pdfl||(async()=>{const u=WEB?'ocr/':'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';await lib(u+'pdf.min.js');await lib(u+'pdf.worker.min.js');return window.pdfjsLib})().catch(e=>{pdfl=null;throw e});
+const toJpeg=(src,w,h)=>{const k=Math.min(1,(LOC?3600:WEB?4000:2000)/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.88))};
 const pgKey=f=>f.name.replace(/p[aá]ginas?/i,'pagina').replace(/(\d+)-\d+(?=\.\w+$)/,'$1');
 async function addShots(files){
  const st=$('st'),bad=[];read=null;$('rev').hidden=true;$('rd').disabled=true;st.textContent=_t('A preparar as páginas…');
@@ -1482,19 +1484,24 @@ function drawShots(){
 }
 function pageSet(t,n){const o=new Set();String(t).split(/[,;\s]+/).forEach(p=>{const m=/^(\d+)(?:-(\d+))?$/.exec(p);if(m)for(let i=+m[1];i<=Math.min(n,+(m[2]||m[1]));i++)if(i>0)o.add(i)});return [...o].sort((a,b)=>a-b)}
 const MAXP=24;
-async function pdfPages(f,say){
- say('A abrir o PDF…');const L=await pdfLib(),d=await L.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;let pg=pageSet($('pages-o').value,d.numPages);
+async function pdfPages(f,say,px=2000,txt){
+ say(_t('A abrir o PDF…'));const L=await pdfLib(),d=await L.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;let pg=pageSet($('pages-o').value,d.numPages);
  if(!pg.length){
   // procura as páginas com a tabela: muitas faixas "0-10" e palavras de DMX
   const sc=[];let txt=0;
-  for(let i=1;i<=d.numPages;i++){say('A procurar a tabela DMX, página '+i+_t(' de ')+d.numPages+'…');const t=(await (await d.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ');txt+=t.length;
+  for(let i=1;i<=d.numPages;i++){say(_t('A procurar a tabela DMX, página ')+i+_t(' de ')+d.numPages+'…');const t=(await (await d.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ');txt+=t.length;
    sc[i]=(t.match(/\b\d{1,3}\s*(?:-|–|~|to|a)\s*\d{1,3}\b/g)||[]).length+(t.match(/\b(dmx|channel|canal|strobe|shutter|dimmer|gobo|pan|tilt|macro|reset)\b/gi)||[]).length}
   const all=Array.from({length:d.numPages},(_,i)=>i+1);
   pg=txt>200*d.numPages/4?all.filter(i=>sc[i]>=14):all;if(!pg.length)pg=all;
  }
  if(pg.length>MAXP)throw{pages:pg.length};
  const out=[];
- for(const i of pg){say('A preparar a página '+i+_t(' do PDF…'));const p=await d.getPage(i),v0=p.getViewport({scale:1}),v=p.getViewport({scale:2000/Math.max(v0.width,v0.height)}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(await toJpeg(c,c.width,c.height))}
+ for(const i of pg){say(_t('A preparar a página ')+i+_t(' do PDF…'));const p=await d.getPage(i),v0=p.getViewport({scale:1}),v=p.getViewport({scale:px/Math.max(v0.width,v0.height)});
+  // PDF com texto: as palavras e as posições vêm do próprio ficheiro, sem leitor e sem erros de leitura
+  if(txt){const words=[];(await p.getTextContent()).items.forEach(it=>{const s=it.str;if(!s||!s.trim())return;const t=L.Util.transform(v.transform,it.transform),fh=Math.hypot(t[2],t[3]),cw=(it.width*v.scale)/s.length;
+    s.replace(/\S+/g,(m,o)=>{words.push([m,Math.round(t[4]+o*cw),Math.round(t[5]-fh*.75),Math.max(1,Math.round(m.length*cw)),Math.max(1,Math.round(fh*.8))])})});
+   if(words.length>20&&words.filter(w=>/\d/.test(w[0])).length>5){out.push({w:Math.round(v.width),h:Math.round(v.height),words});continue}}
+  const c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(await toJpeg(c,c.width,c.height))}
  d.destroy();return out;
 }
 const FNS=()=>Object.values(M).filter(m=>m.k!=='oth').map(m=>m.k+'='+m.l).join('; ');
@@ -1555,7 +1562,7 @@ async function straighten(imgs,sig){
  return imgs.map(b=>upright.get(b)||b);
 }
 async function readManual(md=$('modetxt').value.trim()){
- if(LOC&&!sam)return readLocal(md);
+ if((LOC||WEB)&&!sam)return readLocal(md);
  let pre='';const st=$('st'),say=t=>st.textContent=t&&pre+t;
  if(!sam)return;if(!shots.length){say(_t('Junte pelo menos uma foto ou um PDF.'));return}
  $('rd').disabled=true;$('rdx').hidden=false;$('rev').hidden=true;stop=new AbortController();const sig=stop.signal,halt=()=>{if(sig.aborted)throw{stop:1}};
@@ -1629,7 +1636,8 @@ function half(W,u,force){
  let bare=0;if(!cols.length){bare=1;
   // só números, por baixo de um título "canal"
   const hd=[];L.forEach(l=>l.w.forEach(w=>{if(/^(ch|chan+els?|channe[l1]?|canal|canais|kanal|\S*hfar|\S*thor)$/i.test(w.t.replace(/[^a-z]/gi,'')))hd.push({x:w.x,r:w.r,y:l.y})}));
-  const nums=[];L.forEach(l=>l.w.forEach(w=>{if(/^[0-9IlO]{1,3}$/.test(w.t)&&!/^(0|00|000|255)$/.test(dig(w.t)))nums.push({n:+dig(w.t),x:w.x,y:l.y,r:w.r,w})}));
+  // a linha da tabela ao lado do número às vezes vem lida como ":" ou "|"
+  const nums=[];L.forEach(l=>l.w.forEach(w=>{const t=w.t.replace(/^[|(\[]|[.:,;|)\]]$/g,'');if(/^[0-9IlO]{1,3}$/.test(t)&&!/^(0|00|000|255)$/.test(dig(t)))nums.push({n:+dig(t),x:w.x,y:l.y,r:w.r,w})}));
   cols=gaps(nums,t=>t.x,u*30).map(c=>c.sort((a,b)=>a.y-b.y)).filter(c=>{const up=c.slice(1).filter((t,i)=>t.n-c[i].n>0&&t.n-c[i].n<4||t.n===1).length;return c.length>2&&up>=(c.length-1)*.6&&hd.some(h=>h.y<c[c.length-1].y&&h.x-u*110<c[0].x&&h.r+u*110>c[0].x)});
   cols.forEach(c=>c.forEach(t=>used.add(t.w)));
  }
@@ -1749,12 +1757,41 @@ function tables(pages){
 }
 
 const KNOW=/^(channel|channels|canal|canais|kanal|dmx|value|function|description|mode|dimmer|dimming|strobe|red|green|blue|white|color|colour|gobo|prism|speed|from|slow|fast|dark|bright|reset|pan|tilt|the|to|para|de|und|von|bis|ch\d+)$/i;
-const ocr=async b=>{const r=await fetch(LOC+'ocr',{method:'POST',body:new Blob([b],{type:'text/plain'}),signal:stop.signal});if(!r.ok)throw{ocr:await r.text()};return r.json()};
+let tw;const tess=()=>tw=tw||(async()=>{await lib('ocr/tesseract.min.js');const u=x=>new URL(x,location.href).href;
+ const w=await Tesseract.createWorker(['eng','por'],1,{workerPath:u('ocr/worker.min.js'),corePath:u('ocr/core'),langPath:u('ocr/lang'),workerBlobURL:false,gzip:true});
+ // o modo normal do Tesseract lê a página como um só bloco e baralha as tabelas com linhas: procurar as colunas sozinho
+ await w.setParameters({tessedit_pageseg_mode:'3',preserve_interword_spaces:'1'});return w})().catch(e=>{tw=null;throw{load:1}});
+const fit=async(b,px)=>{const m=await createImageBitmap(b),k=px/Math.max(m.width,m.height);m.close();return k<1?scale(b,k):b};
+// apaga as linhas das tabelas (compridas, mesmo um pouco tortas): o Tesseract perde os números colados a elas
+async function unline(b){
+ const m=await createImageBitmap(b),W=m.width,H=m.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(m,0,0);m.close();
+ const im=g.getImageData(0,0,W,H),d=im.data,n=W*H,S=new Uint32Array((W+1)*(H+1)),D=new Uint8Array(n),K=new Uint8Array(n),R=Math.max(8,Math.round(Math.max(W,H)/110));
+ for(let y=0;y<H;y++){let row=0;for(let x=0;x<W;x++){const i=(y*W+x)*4;row+=(d[i]*77+d[i+1]*151+d[i+2]*28)>>8;S[(y+1)*(W+1)+x+1]=S[y*(W+1)+x+1]+row}}
+ // escuro em relação à vizinhança, para aguentar fotos com luz desigual
+ for(let y=0;y<H;y++){const a=Math.max(0,y-R),z=Math.min(H,y+R+1);for(let x=0;x<W;x++){const l=Math.max(0,x-R),r=Math.min(W,x+R+1),mean=(S[z*(W+1)+r]-S[a*(W+1)+r]-S[z*(W+1)+l]+S[a*(W+1)+l])/((z-a)*(r-l)),i=(y*W+x)*4;if(((d[i]*77+d[i+1]*151+d[i+2]*28)>>8)<mean*.82)D[y*W+x]=1}}
+ const run=(len,step,at,lim,near,mark)=>{for(let k=1;k<lim-1;k++){let s=-1,gap=0;for(let j=0;j<=len;j++){const on=j<len&&near(k,j);if(on){if(s<0)s=j;gap=0}else if(s>=0&&(++gap>2||j===len)){const e=j-gap;if(e-s>=step)for(let q=s;q<=e;q++)mark(k,q);s=-1;gap=0}}}};
+ const hx=Math.max(60,Math.round(W*.06)),vy=Math.max(45,Math.round(H*.03));
+ run(W,hx,0,H,(y,x)=>D[(y-1)*W+x]|D[y*W+x]|D[(y+1)*W+x],(y,x)=>{for(const o of[-1,0,1])if(D[(y+o)*W+x])K[(y+o)*W+x]=1});
+ run(H,vy,0,W,(x,y)=>D[y*W+x-1]|D[y*W+x]|D[y*W+x+1],(x,y)=>{for(const o of[-1,0,1])if(D[y*W+x+o])K[y*W+x+o]=1});
+ // fica a preto e branco, sem as linhas: os restos cinzentos das linhas também baralham o leitor
+ for(let i=0;i<n;i++){const v=D[i]&&!K[i]?0:255;d[i*4]=d[i*4+1]=d[i*4+2]=v}
+ g.putImageData(im,0,0);
+ // limpa na resolução toda e só depois reduz: as letras ficam com orlas suaves, que o leitor lê melhor
+ const k=Math.min(1,3000/Math.max(W,H)),o=document.createElement('canvas');o.width=Math.round(W*k);o.height=Math.round(H*k);const og=o.getContext('2d');og.imageSmoothingQuality='high';og.drawImage(c,0,0,o.width,o.height);
+ return new Promise(r=>o.toBlob(r,'image/png'));
+}
+// devolve o mesmo que o leitor do Windows: o tamanho da imagem e cada palavra com a sua caixa
+const ocrWeb=async(b,clean)=>{const w=await tess(),q=clean?await unline(b):await fit(b,3000),m=await createImageBitmap(q),W=m.width,H=m.height;m.close();if(stop.signal.aborted)throw{stop:1};
+ const r=await w.recognize(q,{},{text:false,blocks:true}),words=[];if(stop.signal.aborted)throw{stop:1};
+ (r.data.blocks||[]).forEach(k=>k.paragraphs.forEach(p=>p.lines.forEach(l=>l.words.forEach(x=>{const t=x.text.trim();if(t)words.push([t,x.bbox.x0,x.bbox.y0,x.bbox.x1-x.bbox.x0,x.bbox.y1-x.bbox.y0])}))));
+ return{w:W,h:H,words}};
+const ocr=async b=>{if(!LOC)return ocrWeb(b);const r=await fetch(LOC+'ocr',{method:'POST',body:new Blob([b],{type:'text/plain'}),signal:stop.signal});if(!r.ok)throw{ocr:await r.text()};return r.json()};
 const scale=async(b,k)=>{const m=await createImageBitmap(b),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(m,0,0,c.width,c.height);m.close();return new Promise(r=>c.toBlob(r,'image/jpeg',.92))};
 // lê a página de pé; se não fizer sentido, experimenta os outros lados
 async function ocrPage(b){
  let best=null;for(const d of[0,90,270,180]){const img=d?await turn(b,d):b,p=await ocr(img),s=p.words.filter(w=>KNOW.test(w[0])).length;if(!best||s>best.s)best={s,p,img};if(s>=12&&s>p.words.length*.08)break}
- const small=await ocr(await scale(best.img,.62));return[best.p,small];
+ // na app web, a segunda leitura é da página sem as linhas da tabela, que ajuda nas fotos
+ const small=LOC?await ocr(await scale(best.img,.62)):await ocrWeb(best.img,1);return[best.p,small];
 }
 const worth=l=>l.reduce((t,m)=>t+m.channels.reduce((a,c)=>a+(guess(c.name)==='oth'?.3:1)-(c.doubt?.4:0)+Math.min(c.ranges.length,20)*.02,0),0);
 async function readLocal(md){
@@ -1762,18 +1799,25 @@ async function readLocal(md){
  $('rd').disabled=true;$('rdx').hidden=false;$('rev').hidden=true;stop=new AbortController();
  try{
   const A=[],B=[];let n=0;const go=async b=>{const[p,q]=await ocrPage(b);A.push(p);B.push(q)};
+  if(!LOC){say(_t('A preparar o leitor de texto…'));await tess()}
   for(const x of shots){
    if(!x.pdf){say(_t('A ler a página ')+(++n)+'…');await go(x.blob);continue}
+   if(!LOC){const ps=await pdfPages(x.pdf,say,4000,1);for(const b of ps){say(_t('A ler a página ')+(++n)+'…');if(b.words){A.push(b);B.push(b)}else await go(b)}continue}
    let tot=1,want=null;for(let i=1;i<=tot&&i<=150;i++){if(want&&!want.includes(i))continue;say(_t('A ler a página ')+i+(tot>1?_t(' de ')+tot:'')+_t(' do PDF…'));
     const r=await fetch(LOC+'pdf/'+i,{method:'POST',body:new Blob([x.pdf],{type:'text/plain'}),signal:stop.signal});if(!r.ok)throw{pdf:1};tot=+r.headers.get('X-Pages')||1;
     if(!want){want=pageSet($('pages-o').value,tot);if(!want.length)want=Array.from({length:tot},(_,k)=>k+1);if(!want.includes(i))continue}await go(await r.blob())}
   }
   // duas leituras, em tamanhos diferentes: fica a que faz mais sentido
-  let l=[tables(A),tables(B)].sort((a,b)=>worth(b)-worth(a))[0];const num=/\d+/.exec(md||'')?.[0],f=num&&l.filter(m=>m.channels.length===+num||m.total===+num);if(f&&f.length)l=f;
+  let l=[tables(A),tables(B)].sort((a,b)=>worth(b)-worth(a))[0];
+  // foto só da tabela, sem a folha inteira: mede também pela altura das letras em vez do tamanho da página.
+  // Na app web compara sempre todas as hipóteses: as duas leituras vêm de imagens diferentes e uma pode dar uma tabela pior
+  if(!l.length||!LOC){const byH=d=>p=>{const h=p.words.map(w=>w[4]).sort((a,b)=>a-b)[p.words.length>>1]||0,k=h?h/d*3507/Math.max(p.w,p.h):1;return{...p,w:p.w*k,h:p.h*k}};
+   l=[l,...[16,12,9].flatMap(d=>[tables(A.map(byH(d))),tables(B.map(byH(d)))])].sort((a,b)=>worth(b)-worth(a))[0]}
+  const num=/\d+/.exec(md||'')?.[0],f=num&&l.filter(m=>m.channels.length===+num||m.total===+num);if(f&&f.length)l=f;
   if(!l.length)throw{empty:1};
   const nm=shots[0].name.replace(/\.\w+$/,'').replace(/\s*[-_]\s*(p[aá]ginas?|modo|manual|canais|dmx|folha).*$/i,'').trim(),nice=/^(img|image|imagem|dsc|scan|foto|photo|page|p[aá]gina|whatsapp|screenshot|captura|digitaliza|manual|p?\d+$)/i.test(nm)?'':nm;
   read={list:l.map(j=>({f:fromRead({...j,name:nice}),total:j.total})),modes:[],fail:[]};say('');drawRead();$('rev').scrollIntoView({block:'nearest'});
- }catch(e){say(stop.signal.aborted?_t('Leitura parada.'):e?.ocr==='sem-leitor'?_t('O Windows deste computador não tem o leitor de texto instalado. Em Definições, Hora e idioma, junte o idioma Português ou Inglês.'):e?.pdf?_t('Não foi possível abrir o PDF. Tire fotos às páginas e junte-as aqui.'):e?.empty?_t('Não encontrei nenhuma tabela de canais DMX que se conseguisse ler. Use uma digitalização direita e nítida, só com a tabela, ou escreva os canais em À medida.'):e instanceof TypeError?_t('O leitor deste computador não respondeu. Feche a app e abra-a outra vez pelo .exe.'):_t('Não foi possível ler a tabela. Tente uma imagem mais nítida.'))}
+ }catch(e){say(stop.signal.aborted?_t('Leitura parada.'):e?.load?_t('Não foi possível descarregar o leitor de texto. Ligue-se à internet e tente outra vez: só é preciso da primeira vez.'):e?.pages?_t('O PDF tem demasiadas páginas. Em Páginas, escreva só as da tabela DMX, por exemplo 12-14.'):e?.ocr==='sem-leitor'?_t('O Windows deste computador não tem o leitor de texto instalado. Em Definições, Hora e idioma, junte o idioma Português ou Inglês.'):e?.pdf?_t('Não foi possível abrir o PDF. Tire fotos às páginas e junte-as aqui.'):e?.empty?_t('Não encontrei nenhuma tabela de canais DMX que se conseguisse ler. Use uma digitalização direita e nítida, só com a tabela, ou escreva os canais em À medida.'):e instanceof TypeError?_t('O leitor deste computador não respondeu. Feche a app e abra-a outra vez pelo .exe.'):_t('Não foi possível ler a tabela. Tente uma imagem mais nítida.'))}
  $('rd').disabled=false;$('rdx').hidden=true;
 }
 

@@ -13,7 +13,7 @@
 - **Save for every console at once**, in one ZIP with a folder per console.
 - **Check for mistakes** before you export: overlapping ranges, missing channels, a Locate value that lands on a reset.
 - **Find and share personalities** in the Community tab, and save them for your console.
-- **Read a scanned manual** (Windows app only). It runs on your computer, without internet. Treat the result as a first draft and compare every channel with the manual.
+- **Read a manual** from photos, scans or a PDF, in the Windows app and in the web app. It runs on your device, without sending anything online. A PDF with text is read straight from the file. Treat the result as a first draft and compare every channel with the manual.
 
 ## What has been tested
 
@@ -34,11 +34,11 @@ Tried it on your console? [Tell us how it went](../../issues/new/choose), good o
 1. Download `FixtureSmith.exe` from [Releases](../../releases/latest). There is nothing to install: open it and it runs in an Edge or Chrome window.
 2. The file is not signed, so Windows may show a SmartScreen warning. If you would rather not run it, build it yourself (below).
 
-Needs Windows 10 or 11. The manual reader uses the text reader that comes with Windows.
+Needs Windows 10 or 11. The Windows app reads manuals with the text reader that comes with Windows.
 
 ### Mac, Android, iPhone and iPad
 
-Open the [web app](https://jferreira482.github.io/FixtureSmith/app/) and install it from the browser. It gets its own icon and works without internet. It does everything except read scanned manuals. [How to install it](https://jferreira482.github.io/FixtureSmith/#install).
+Open the [web app](https://jferreira482.github.io/FixtureSmith/app/) and install it from the browser. It gets its own icon and works without internet. It does everything the Windows app does. To read manuals it uses [Tesseract](https://github.com/naptha/tesseract.js) in the browser: the first time, it downloads about 9 MB from this site, then it works offline too. [How to install it](https://jferreira482.github.io/FixtureSmith/#install).
 
 | Device | Status |
 |---|---|
@@ -63,7 +63,7 @@ Open **Community** in the app, search, open a fixture and save it for your conso
 
 ## Privacy
 
-Your fixtures stay on your device. The app goes online only when you open the Community tab, to download the list from GitHub. Nothing of yours is sent unless you share a fixture and press Create on GitHub; then it is public. The Windows app opens a small local service on `127.0.0.1`, protected by a random key, only to read manuals.
+Your fixtures stay on your device. The app goes online only when you open the Community tab, to download the list from GitHub. The web app also downloads its text reader from this site the first time you read a manual; your photos and PDFs never leave the device. Nothing of yours is sent unless you share a fixture and press Create on GitHub; then it is public. The Windows app opens a small local service on `127.0.0.1`, protected by a random key, only to read manuals.
 
 The home page of the website counts visits and clicks on its main buttons with [GoatCounter](https://www.goatcounter.com/), without cookies. The app counts nothing, in the browser or on Windows.
 
@@ -102,11 +102,11 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 - **Guarda para todas as consolas de uma vez**, num ZIP com uma pasta para cada uma.
 - **Avisa dos erros** antes de exportar.
 - **Comunidade:** encontre personalidades de outros iluminadores e partilhe as suas. O envio é feito no GitHub e só aparece depois de aprovado. Partilhe só o que fez, nunca ficheiros das bibliotecas oficiais.
-- **Lê um manual digitalizado** (só na app de Windows), sem internet. É um ponto de partida: compare todos os canais com o manual.
+- **Lê um manual** a partir de fotos, digitalizações ou PDF, na app de Windows e na app web. Corre no seu aparelho, sem enviar nada para a internet. Um PDF com texto é lido diretamente do ficheiro. É um ponto de partida: compare todos os canais com o manual.
 
 **Instalar:** descarregue o `FixtureSmith.exe` em [Releases](../../releases/latest) e abra-o. Não precisa de instalação. Como o ficheiro não está assinado, o Windows pode mostrar um aviso.
 
-**Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo menos ler manuais digitalizados. [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
+**Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo o que a app de Windows faz. Para ler manuais, da primeira vez descarrega o leitor de texto (cerca de 9 MB). [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
 
 **É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2, a dot2, o grandMA3 e o MagicQ foram verificados no software para PC. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
 
