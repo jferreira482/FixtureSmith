@@ -2,7 +2,7 @@
 // Checks a shared personality, and publishes or removes it when the repository owner says so.
 // What people write in an issue is only ever read as data here, never run or put in a shell command.
 import fs from 'node:fs';import zlib from 'node:zlib';import {createHash} from 'node:crypto';import {pathToFileURL} from 'node:url';
-const DIR='community/fixtures/',CONSOLES=['Avolites Titan','grandMA2','grandMA3','ChamSys MagicQ'];
+const DIR='community/fixtures/',CONSOLES=['Avolites Titan','grandMA2','dot2','grandMA3','ChamSys MagicQ'];
 const src=fs.readFileSync('src/index.html','utf8'),cleanFx=new Function(src.slice(src.indexOf('*/',src.indexOf('/* clean:start'))+2,src.indexOf('/* clean:end */'))+';return cleanFx')();
 const FN=new Set(JSON.parse(fs.readFileSync('.github/community/functions.json','utf8')));
 export function read(body){
