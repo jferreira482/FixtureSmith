@@ -133,7 +133,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 <div class="side">
 <section><h2 id="isst">Verificação</h2><ul id="issues"></ul></section>
 <section><h2>Exportar</h2>
-<label style="margin-top:12px">Consola<select id="con"><option value="titan">Avolites Titan (.d4)</option><option value="ma2">grandMA2 (.xml)</option><option value="dot2">dot2 (.xml)</option><option value="ma3">grandMA3 (.gdtf)</option><option value="cham">ChamSys MagicQ (.gdtf)</option><option value="all">Todas as consolas</option></select></label>
+<label style="margin-top:12px">Consola<select id="con"><option value="titan">Avolites Titan (.d4)</option><option value="ma2">grandMA2 (.xml)</option><option value="dot2">dot2 (.xml)</option><option value="ma3">grandMA3 (.gdtf)</option><option value="cham">ChamSys MagicQ (.gdtf)</option><option value="vista">Vista 3 (folha para passar à mão)</option><option value="all">Todas as consolas</option></select></label>
 <button class="p" id="gen">Guardar</button>
 <p class="mute" id="how" style="margin-top:12px"></p>
 <p id="exst" role="status" style="margin-top:10px;font-size:15px"></p>
@@ -143,7 +143,7 @@ textarea{min-height:240px;resize:vertical;display:block;margin:10px 0}
 </section>
 </div>
 </main>
-<footer class="foot"><p>Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, a dot2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.</p><p>Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.</p><p>Software livre, licença GPL-3.0, sem qualquer garantia.</p><p id="links"></p></footer>
+<footer class="foot"><p>Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, a dot2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.</p><p>Projeto independente, sem ligação à Avolites, à MA Lighting, à ChamSys nem à Chroma-Q. Os nomes e as marcas pertencem aos seus donos.</p><p>Software livre, licença GPL-3.0, sem qualquer garantia.</p><p id="links"></p></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
 <div class="row" style="justify-content:space-between"><h2 id="dt">Começar um aparelho</h2><button id="close">Fechar</button></div>
@@ -255,7 +255,7 @@ const E={"Comunidade":"Community",
 "Ficheiro .d4, .xml, .xmlp, .gdtf ou .zip":".d4, .xml, .xmlp, .gdtf or .zip file",
 "O grandMA2 e a dot2 têm um ficheiro por modo. Escolha todos os do mesmo aparelho para os juntar.":"grandMA2 and dot2 have one file per mode. Select all the files of the same fixture to join them.",
 "Versão de teste. Confirmado em consola: Avolites Titan. O grandMA2, a dot2, o grandMA3 e o ChamSys MagicQ foram verificados no software das marcas para PC.":"Beta version. Confirmed on a console: Avolites Titan. grandMA2, dot2, grandMA3 and ChamSys MagicQ were checked in the makers' PC software.",
-"Projeto independente, sem ligação à Avolites, à MA Lighting nem à ChamSys. Os nomes e as marcas pertencem aos seus donos.":"Independent project, not affiliated with Avolites, MA Lighting or ChamSys. Names and trademarks belong to their owners.",
+"Projeto independente, sem ligação à Avolites, à MA Lighting, à ChamSys nem à Chroma-Q. Os nomes e as marcas pertencem aos seus donos.":"Independent project, not affiliated with Avolites, MA Lighting, ChamSys or Chroma-Q. Names and trademarks belong to their owners.",
 "Pagar um café ao autor":"Buy the author a coffee",
 "Código e versões novas":"Source code and new versions",
 "Posição":"Position",
@@ -478,6 +478,19 @@ const E={"Comunidade":"Community",
 "Juntar faixa":"Add range",
 "Juntar uma opção pronta":"Add a ready-made option",
 "Juntar opção…":"Add option…",
+"Vista 3 (folha para passar à mão)":"Vista 3 (sheet to enter by hand)",
+"Guardar folha para a Vista 3":"Save sheet for Vista 3",
+"Feito":"Done",
+"No manual":"In the manual",
+"Este aparelho tem zonas. Confirme no Patch se a Vista as separa.":"This fixture has zones. Check in the Patch that Vista keeps them apart.",
+"Há uma rotação de gobo sem roda de gobo. O editor da Vista não aceita uma sem a outra.":"There is a gobo rotation without a gobo wheel. The Vista editor does not accept one without the other.",
+"Abra o Vista Fixture Editor, escolha User e depois Fixture, New Fixture. Faça um aparelho por modo.":"Open Vista Fixture Editor, select User, then Fixture, New Fixture. Make one fixture per mode.",
+"Em Main, preencha os campos desta folha.":"In Main, fill in the fields on this sheet.",
+"Em DMX Chart, carregue em + DMX para cada linha a negrito e escolha a Class e o Type.":"In DMX Chart, press + DMX for each bold row and choose the Class and the Type.",
+"Nas linhas por baixo, junte as faixas: + Slot para Wheel Slots, + Range para as outras. Apague as que o editor criou sozinho.":"For the rows below it, add the ranges: + Slot for Wheel Slots, + Range for the others. Delete the ones the editor made by itself.",
+"Carregue em OK para guardar e teste com o aparelho real.":"Press OK to save, and test with the real fixture.",
+"Folha para criar este aparelho no Vista Fixture Editor. A Vista não deixa importar os canais, por isso passam-se à mão.":"Sheet for making this fixture in Vista Fixture Editor. Vista does not let you import the channels, so you enter them by hand.",
+"Não é um ficheiro para importar: a Vista não o permite. É uma folha com os canais, os valores e as faixas, com os nomes do Vista Fixture Editor. Abra-a no navegador ou imprima-a e passe o aparelho à mão.":"This is not a file to import: Vista does not allow it. It is a sheet with the channels, values and ranges, using the names in Vista Fixture Editor. Open it in the browser or print it, and enter the fixture by hand.",
 "Dividir em partes iguais":"Split into equal parts",
 "Número de partes":"Number of parts",
 "Copie o ficheiro .d4 para a pasta Documentos\\Titan\\Personalities e reinicie o Titan. O aparelho aparece no Patch, dentro do fabricante.":"Copy the .d4 file to the Documents\\Titan\\Personalities folder and restart Titan. The fixture appears in Patch, under its manufacturer.",
@@ -870,7 +883,8 @@ function soft(){
  const bad=is.filter(x=>x.bad).length,others=oth.map(x=>`<li class="${x.bad?'bad':''}"><button data-gomode="${x.i}"><b>${_t('Modo ')}${esc(nms[x.i])}</b><br>${x.bad?x.bad+(x.bad>1?_t(' erros'):_t(' erro'))+_t(' a corrigir'):x.n+(x.n>1?_t(' pontos'):_t(' ponto'))+_t(' a confirmar')}.</button></li>`).join('');
  $('isst').textContent=!is.length?(oth.length?_t('Este modo está pronto'):_t('Pronto a exportar')):bad?`${bad} ${bad>1?_t('erros'):_t('erro')}${_t(' a corrigir')}`:`${is.length} ${is.length>1?_t('pontos'):_t('ponto')}${_t(' a confirmar')}`;
  $('issues').innerHTML=is.length?is.map(x=>`<li class="${x.bad?'bad':''}">${x.i<0?`<p>${esc(x.t)}</p>`:`<button data-go="${x.i}"><b>${_t('Canal ')}${x.i+1}, ${esc(fx.ch[x.i].name)}</b><br>${esc(x.t)}</button>`}</li>`).join(''):('<li class="mute">'+_t('Todos os canais têm função e as faixas estão completas.')+'</li>');$('issues').innerHTML+=others;
- $('how').innerHTML=picked().map(k=>(con==='all'?'<b>'+OUT[k].n+'.</b> ':'')+esc(OUT[k].h)).join('<br>');$('gen').textContent=con==='all'?_t('Guardar para todas as consolas'):_t('Guardar para ')+OUT[con].n;
+ $('how').innerHTML=picked().map(k=>(con==='all'?'<b>'+OUT[k].n+'.</b> ':'')+esc(OUT[k].h)).join('<br>');$('gen').textContent=con==='all'?_t('Guardar para todas as consolas'):con==='vista'?_t('Guardar folha para a Vista 3'):_t('Guardar para ')+OUT[con].n;
+ $('xml').hidden=con==='vista';if(con==='vista'&&!$('out').hidden){$('out').hidden=$('copy').hidden=true;$('xml').textContent=_t('Ver XML')}
  if(!$('out').hidden)$('out').textContent=xmlNow();
 }
 const RS=[_t('Reset total'),_t('Reset pan/tilt'),_t('Reset cor'),_t('Reset gobo'),_t('Reset zoom'),_t('Reset foco'),_t('Reset efeitos')],LP=['Lamp on','Lamp off'],FN=[_t('Ventoinha auto'),_t('Ventoinha silenciosa'),_t('Ventoinha máxima')],SF=[_t('Sem função')];
@@ -1252,14 +1266,42 @@ function chamsys(){
  });
  return '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'+new XMLSerializer().serializeToString(doc.documentElement).replace(/>\s*</g,'>\n<');
 }
+/* ---------- Vista 3: os .v3f são fechados, por isso sai uma folha com os nomes do Vista Fixture Editor ---------- */
+const VC={dim:['Intensity','Intensity'],str:['Strobe','Strobe'],pan:['Position','Pan'],tilt:['Position','Tilt'],r:['Color Mix','Red'],g:['Color Mix','Green'],b:['Color Mix','Blue'],cc:['Color Mix','Cyan'],cmg:['Color Mix','Magenta'],cy:['Color Mix','Yellow'],
+ c1:['Color Wheel','Colour Wheel',1],c2:['Color Wheel','Colour Wheel',2],c3:['Color Wheel','Colour Wheel',3],g1:['Gobo Wheel','Gobo Wheel',1],g2:['Gobo Wheel','Gobo Wheel',2],g1r:['Gobo Wheel','Gobo Slot Rotation',1],g2r:['Gobo Wheel','Gobo Slot Rotation',2],
+ zoom:['Beam','Zoom'],iris:['Beam','Iris'],foc:['Beam','Focus'],frost:['Beam','Frost']};
+const VG={'Posição':'Custom Position','Cor':'Custom Color','Gobo':'Custom Beam','Feixe':'Custom Beam','Foco':'Custom Beam','Facas':'Custom Frame','Macros':'Custom Misc','Controlo':'Custom Misc'};
+const vClass=fn=>{if(VC[fn])return VC[fn];const c=/^(srt|sdur|smod|dspd|dcur|dmod|dmac|dmas)$/.test(fn)?'Custom Intensity':VG[M[fn].g]||'Custom Misc';return[c,c]};
+function vMode(){
+ const L=layout(),names={},Zs=L.zones.length>0;
+ return{L,Zs,rows:fx.ch.map((ch,i)=>{
+  if(L.own[i]>=0)return'';
+  const j=L.pr[i],two=j>=0,one=v=>two?(v===255?65535:v*256):v,lo=v=>two?v*256:v,hi=v=>two?v*256+255:v,[c,t,n]=vClass(ch.fn),cus=/^Custom/.test(c),r=cont(ch);let nm='';
+  if(cus){nm=ch.name||M[ch.fn].l;const k=names[nm]=(names[nm]||0)+1;if(k>1)nm+=' '+k}
+  const where=x=>n&&M[ch.fn].w?(isRot(x.label)?'Rotate Mode':'Wheel Slots'):n?(isRot(x.label)||/stop|parad/i.test(x.label)?'Rotate Mode':'Index Mode'):'Range',box='<input type="checkbox" aria-label="'+esc(_t('Feito'))+'">';
+  return'<tr class="c"><td>'+box+'</td><td class="n">'+(i+1)+'</td><td class="n">'+(two?j+1:'')+'</td>'+(Zs?'<td class="n">'+(L.z[i]||'')+'</td>':'')+'<td>'+c+'</td><td>'+t+(n?' <span>#'+n+'</span>':'')+'</td><td>'+esc(nm)+'</td><td class="n">'+(two?'16 bit':'Standard')+'</td><td class="n">'+one(dv(ch))+'</td><td class="m">'+esc(ch.name)+'</td></tr>'
+   +r.map(x=>'<tr class="r"><td></td><td colspan="'+(Zs?4:3)+'">'+where(x)+'</td><td class="n">'+lo(x.from)+' - '+hi(x.to)+'</td><td colspan="4">'+(hex(x.color)?'<i style="background:'+x.color+'"></i>':'')+esc(x.label||_t('Sem nome'))+'</td></tr>').join('')}).join('')};
+}
+function vista(){
+ const nm=fx.name||_t('Aparelho'),mk=fx.maker.trim()||MK,ns=modeNames();
+ const secs=allModes().map((_,i)=>inMode(i,()=>{
+  const v=vMode(),g=fn=>{const c=fx.ch.find(c=>c.fn===fn);return c?+c.deg||(fn==='pan'?540:270):0},full=nm+' '+ns[i],lone=['g1','g2'].some(k=>fx.ch.some(c=>c.fn===k+'r')&&!fx.ch.some(c=>c.fn===k));
+  const p=[['Manufacturer',mk],['Full Name',full],['Short Name',full],['Maximum Pan Degrees',g('pan')],['Maximum Tilt Degrees',g('tilt')],...(v.Zs?[['Element Count Horizontally',v.L.zones.length]]:[])];
+  return'<section><h2>'+esc(ns[i])+'</h2><p>'+fx.ch.length+(fx.ch.length>1?_t(' canais'):_t(' canal'))+'</p><h3>Main</h3><table class="p"><tbody>'+p.map(([a,b])=>'<tr><th>'+a+'</th><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table><h3>DMX Chart</h3>'
+   +(v.Zs?'<p class="w">'+_t('Este aparelho tem zonas. Confirme no Patch se a Vista as separa.')+'</p>':'')+(lone?'<p class="w">'+_t('Há uma rotação de gobo sem roda de gobo. O editor da Vista não aceita uma sem a outra.')+'</p>':'')
+   +'<table><thead><tr><th></th><th>Channel</th><th>Fine Channel</th>'+(v.Zs?'<th>'+_t('Zona')+'</th>':'')+'<th>Class</th><th>Type</th><th>Name</th><th>DMX Type</th><th>Default Value</th><th>'+_t('No manual')+'</th></tr></thead><tbody>'+v.rows+'</tbody></table></section>'})).join('');
+ const st=[_t('Abra o Vista Fixture Editor, escolha User e depois Fixture, New Fixture. Faça um aparelho por modo.'),_t('Em Main, preencha os campos desta folha.'),_t('Em DMX Chart, carregue em + DMX para cada linha a negrito e escolha a Class e o Type.'),_t('Nas linhas por baixo, junte as faixas: + Slot para Wheel Slots, + Range para as outras. Apague as que o editor criou sozinho.'),_t('Carregue em OK para guardar e teste com o aparelho real.')];
+ return'<!DOCTYPE html><html lang="'+(EN?'en':'pt-PT')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(mk+' '+nm)+' - Vista 3</title><style>body{font:15px/1.45 system-ui,"Segoe UI",sans-serif;color:#16181d;background:#fff;margin:0 auto;padding:28px;max-width:1080px}h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:34px 0 0}h3{font-size:15px;margin:20px 0 6px}p{margin:4px 0}ol{padding-left:20px;max-width:75ch}table{border-collapse:collapse;width:100%}th,td{padding:6px 10px 6px 0;text-align:left;vertical-align:top}thead th{font-size:13px;border-bottom:2px solid #16181d}.p{width:auto}.p th{font-weight:400;color:#555c6b;padding-right:28px}.p td{font-weight:600}.c td{border-top:1px solid #c9cdd6;font-weight:600}.c .m,.c span{font-weight:400;color:#555c6b}.n{white-space:nowrap;font-variant-numeric:tabular-nums}.r td{padding-top:2px;padding-bottom:2px;font-size:14px}.r td:nth-child(2){text-align:right;color:#555c6b}.r i{display:inline-block;width:11px;height:11px;border:1px solid #888;margin-right:7px;vertical-align:-1px}.w{border:1px solid #b98900;padding:8px 12px;margin:8px 0;max-width:75ch}input{width:17px;height:17px;margin:2px 0 0}thead{display:table-header-group}tr{break-inside:avoid}@media screen and (max-width:760px){body{padding:16px}section{overflow-x:auto}}@media print{body{padding:0;font-size:11px;max-width:none}.r td{font-size:10.5px}section+section{break-before:page}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><h1>'+esc(mk+' '+nm)+'</h1><p>'+_t('Folha para criar este aparelho no Vista Fixture Editor. A Vista não deixa importar os canais, por isso passam-se à mão.')+'</p><ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+secs+'</body></html>';
+}
 const OUT={
  titan:{n:'Avolites Titan',x:d4,f:()=>gn(fx.maker.trim()||MK)+'_'+gn(fx.name||_t('Aparelho'))+'.d4',h:_t('Copie o ficheiro .d4 para a pasta Documentos\\Titan\\Personalities e reinicie o Titan. O aparelho aparece no Patch, dentro do fabricante.')},
  ma2:{n:'grandMA2',x:asCmy(ma2),f:()=>low(fx.maker.trim()||MK)+'@'+low(fx.name||_t('Aparelho'))+'@'+low(modeName())+'.xml',h:_t('É um ficheiro por modo, como na biblioteca da MA. Copie o .xml para a pasta library do grandMA2 (no onPC ou em gma2\\library na pen). Depois, em Setup, Patch & Fixture Schedule, importe-o em Fixture Types.')},
  dot2:{n:'dot2',x:asCmy(ma2),f:()=>OUT.ma2.f(),h:_t('É um ficheiro por modo, como na biblioteca da MA. Copie o .xml para a pasta library da dot2 (no onPC ou em dot2\\library na pen). Depois, em Setup, Patch & Fixture Schedule, toque em Add New Fixtures e em Select other, e escolha-o.')},
  ma3:{n:'grandMA3',x:asCmy(gdtf),f:()=>gn(fx.maker.trim()||MK)+'@'+gn(fx.name||_t('Aparelho'))+'.gdtf',h:_t('Na pen, copie o .gdtf para grandMA3\\gma3_library\\fixturetypes. Na consola, abra o Patch, Fixture Types, e importe-o.')},
- cham:{n:'ChamSys MagicQ',x:asCmy(chamsys),f:()=>gn(fx.maker.trim()||MK)+'@'+gn(fx.name||_t('Aparelho'))+'.gdtf',h:_t('Precisa do MagicQ 1.8.4.4 ou mais recente. Copie o .gdtf para a pen, abra Setup, File Manager, USB Drive, e escolha o ficheiro. Se tiver vários modos, o MagicQ pergunta qual quer; repita para os outros. Aparece no Patch com "G-" antes do nome do modo.')}
+ cham:{n:'ChamSys MagicQ',x:asCmy(chamsys),f:()=>gn(fx.maker.trim()||MK)+'@'+gn(fx.name||_t('Aparelho'))+'.gdtf',h:_t('Precisa do MagicQ 1.8.4.4 ou mais recente. Copie o .gdtf para a pen, abra Setup, File Manager, USB Drive, e escolha o ficheiro. Se tiver vários modos, o MagicQ pergunta qual quer; repita para os outros. Aparece no Patch com "G-" antes do nome do modo.')},
+ vista:{n:'Vista 3',x:asCmy(vista),f:()=>gn(fx.maker.trim()||MK)+' '+gn(fx.name||_t('Aparelho'))+' Vista 3.html',h:_t('Não é um ficheiro para importar: a Vista não o permite. É uma folha com os canais, os valores e as faixas, com os nomes do Vista Fixture Editor. Abra-a no navegador ou imprima-a e passe o aparelho à mão.')}
 };
-const picked=()=>con==='all'?Object.keys(OUT):[con];
+const picked=()=>con==='all'?Object.keys(OUT).filter(k=>k!=='vista'):[con];
 function showXml(){$('out').textContent=xmlNow();$('out').hidden=false;$('copy').hidden=false;$('xml').textContent=_t('Esconder XML')}
 const xmlNow=()=>OUT[con==='all'?'titan':con].x();
 /* ZIP feito só com o navegador, para funcionar sem internet */
@@ -2071,7 +2113,7 @@ $('map').addEventListener('dragend',()=>{drag=-1;clearDrop()});
 
 function start(d){
  if(!valid(d?.fx)){try{d=JSON.parse(localStorage.getItem('fixturesmith.v1'))}catch(e){d=null}}
- if(valid(d?.fx)){fx=fixUp(d.fx);sel=+d.sel||0;con=/^(titan|ma2|dot2|ma3|cham|all)$/.test(d.con)?d.con:'titan'}
+ if(valid(d?.fx)){fx=fixUp(d.fx);sel=+d.sel||0;con=/^(titan|ma2|dot2|ma3|cham|vista|all)$/.test(d.con)?d.con:'titan'}
  tv=fx.ch[sel]?dv(fx.ch[sel]):0;draw();
  if(d?.list){open('lst');$('list').value=d.list}
 }

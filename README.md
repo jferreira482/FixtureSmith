@@ -27,6 +27,8 @@ This is a **beta**. Always try a personality with the real fixture before a show
 | ChamSys MagicQ | `.gdtf` | Checked in MagicQ PC 1.9.7.3, not on a console with fixtures |
 | grandMA3 | `.gdtf` | Checked in grandMA3 onPC 2.5.1, not on a console with fixtures |
 
+**Vista 3** (Jands, Chroma-Q): the app makes a printable sheet, not a file to import. Vista does not let other programs import channels, so you enter them by hand in Vista Fixture Editor.
+
 Tried it on your console? [Tell us how it went](../../issues/new/choose), good or bad.
 
 ## Install
@@ -60,6 +62,8 @@ Open **Community** in the app, search, open a fixture and save it for your conso
 | dot2 | `dot2\library` on a USB stick, then Setup, Patch & Fixture Schedule, Add New Fixtures, Select other. One file per mode |
 | grandMA3 | `grandMA3\gma3_library\fixturetypes` on a USB stick, then Patch, Fixture Types, import |
 | ChamSys MagicQ | Any folder on a USB stick, then Setup, File Manager, USB Drive. Needs MagicQ 1.8.4.4 or later |
+
+For Vista 3, choose it in the console list and open the saved `.html` sheet in a browser or print it. It lists every channel, value and range with the names used in Vista Fixture Editor.
 
 ## Privacy
 
@@ -100,6 +104,7 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 - **Cria um aparelho** a partir de um modelo, de uma lista de canais ou de um formulário com os modos e as instâncias que precisar.
 - **Converte** entre consolas: abre `.d4`, `.xml`, `.xmlp`, `.gdtf` ou `.zip` e guarda para outra. Não passam paletas, macros nem imagens de gobos.
 - **Guarda para todas as consolas de uma vez**, num ZIP com uma pasta para cada uma.
+- **Vista 3** (Jands, Chroma-Q): faz uma folha para imprimir, com os canais, os valores e as faixas, para passar à mão no Vista Fixture Editor. Não é um ficheiro para importar, porque a Vista não o permite.
 - **Avisa dos erros** antes de exportar.
 - **Comunidade:** encontre personalidades de outros iluminadores e partilhe as suas. O envio é feito no GitHub e só aparece depois de aprovado. Partilhe só o que fez, nunca ficheiros das bibliotecas oficiais.
 - **Lê um manual** a partir de fotos, digitalizações ou PDF, na app de Windows e na app web. Corre no seu aparelho, sem enviar nada para a internet. Um PDF com texto é lido diretamente do ficheiro. É um ponto de partida: compare todos os canais com o manual.
