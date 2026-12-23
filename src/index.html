@@ -453,6 +453,9 @@ const E={"Comunidade":"Community",
 "Ângulo a 255":"Angle at 255",
 "Sentido":"Direction",
 "Normal: 255 é a cor cheia":"Normal: 255 is full colour",
+"Normal: o ângulo sobe com o DMX":"Normal: the angle goes up with DMX",
+"Invertido: o ângulo desce com o DMX":"Inverted: the angle goes down with DMX",
+"Este movimento está invertido. O ficheiro .d4 ainda não guarda o sentido: confirme-o na Titan e, se for preciso, inverta-o no Patch.":"This movement is inverted. The .d4 file does not keep the direction yet: check it in Titan and, if needed, invert it in Patch.",
 "Invertido: filtro CMY controlado em RGB":"Inverted: CMY filter controlled as RGB",
 "Automática (":"Automatic (",
 "zona":"zone",
@@ -703,7 +706,9 @@ function make(name,fn,man){
 const ADD=/^(r|g|b|wh|am|li|uv|ww|cw|ca)$/,SHUT=/fech|clos|black ?out/,RISK=/(^|[^p])reset|(^|[^e])lamp/;
 const pickR=(ch,...rx)=>{const r=sorted(ch).filter(x=>!SHUT.test(norm(x.label)));for(const x of rx){const k=r.find(y=>x.test(norm(y.label)));if(k)return k}return null};
 // filtros CMY controlados como RGB: 0 é a cor cheia. As MA já misturam CMY em RGB, por isso aí sai o filtro
-const CMF={r:'cc',g:'cmg',b:'cy'},RGF={cc:'r',cmg:'g',cy:'b'},isInv=ch=>!!(ch.inv&&CMF[ch.fn]);
+const CMF={r:'cc',g:'cmg',b:'cy'},RGF={cc:'r',cmg:'g',cy:'b'},isInv=ch=>!!(ch.inv&&CMF[ch.fn]),
+// pan ou tilt em que o ângulo desce quando o DMX sobe
+isRev=ch=>!!(ch.rev&&(ch.fn==='pan'||ch.fn==='tilt'));
 const asCmy=fn=>(...a)=>{const k=fx,g=m=>m&&{...m,ch:m.ch.map(c=>isInv(c)?{...c,fn:CMF[c.fn],inv:0}:c)};fx={...g(fx),modes:fx.modes.map(g)};try{return fn(...a)}finally{fx=k}};
 const IDLE=/nenhum|none|(^| )sem |(^| )no( [a-z]|$)|safe|segur|idle|livre|(^| )nada/;
 // valor em que nada tapa a luz
@@ -806,7 +811,7 @@ function layout(chs=fx.ch){
 function zoneDefs(L){
  const defs=[],of={};
  L.zones.forEach(n=>{const idx=fx.ch.map((_,i)=>i).filter(i=>L.z[i]===n),b=L.base[n];
-  const sig=JSON.stringify(idx.map(i=>{const c=fx.ch[i];return[i-b,c.fn,isInv(c),c.def,c.loc,c.deg,c.za,c.zb,c.ranges]}));
+  const sig=JSON.stringify(idx.map(i=>{const c=fx.ch[i];return[i-b,c.fn,isInv(c),isRev(c),c.def,c.loc,c.deg,c.za,c.zb,c.ranges]}));
   let d=defs.find(x=>x.sig===sig);if(!d){d={sig,idx,b,name:_t('Zona ')+String.fromCharCode(65+defs.length%26)+(defs.length>25?Math.floor(defs.length/26):''),zones:[],len:idx[idx.length-1]-b+1};defs.push(d)}
   d.zones.push(n);of[n]=d});
  return{defs,of};
@@ -821,6 +826,7 @@ function check(){
  fx.ch.forEach((ch,i)=>{
   const m=M[ch.fn];
   if(ch.q)add(i,0,ch.q);
+  if(isRev(ch)&&(con==='titan'||con==='all'))add(i,0,_t('Este movimento está invertido. O ficheiro .d4 ainda não guarda o sentido: confirme-o na Titan e, se for preciso, inverta-o no Patch.'));
   if(ch.fn==='oth')add(i,0,_t('Função não reconhecida. Escolha uma na lista.'));
   if(m.fine&&L.own[i]<0)add(i,1,`${_t('Falta o canal ')}${M[m.fine].l}${_t(' a que este pertence.')}`);
   if(m.fine)return;
@@ -889,7 +895,7 @@ function drawEd(){
  ${ch.q?`<div class="row" style="margin-top:12px"><b style="flex:1 1 240px">${_t('A confirmar no manual: ')}${esc(ch.q)}</b><button data-act="okq">${_t('Está certo')}</button></div>`:''}
  <div class="fields"><label class="w">${_t('Nome')}<input id="cname" maxlength="40" value="${esc(ch.name)}" autocomplete="off"></label><label class="w">${_t('Função')}<select id="cfn">${opts}</select></label>
  ${m.fine?'':`<label>${_t('Valor inicial')}<input id="def" type="number" min="0" max="255" value="${ch.def??''}"></label><label>Locate<input id="loc" type="number" min="0" max="255" value="${ch.loc??''}"></label>`}
- ${ch.fn==='pan'||ch.fn==='tilt'?`<label>${_t('Amplitude (graus)')}<input id="deg" type="number" min="1" max="1440" value="${+ch.deg||540}"></label>`:''}
+ ${ch.fn==='pan'||ch.fn==='tilt'?`<label>${_t('Amplitude (graus)')}<input id="deg" type="number" min="1" max="1440" value="${+ch.deg||540}"></label><label class="w">${_t('Sentido')}<select id="rev-o"><option value="">${_t('Normal: o ângulo sobe com o DMX')}</option><option value="1"${ch.rev?' selected':''}>${_t('Invertido: o ângulo desce com o DMX')}</option></select></label>`:''}
  ${ch.fn==='zoom'?`<label>${_t('Ângulo a 0 (graus)')}<input id="za" type="number" min="0.1" max="180" step="0.1" value="${ch.za??10}"></label><label>${_t('Ângulo a 255')}<input id="zb" type="number" min="0.1" max="180" step="0.1" value="${ch.zb??50}"></label>`:''}
  ${CMF[ch.fn]?`<label class="w">${_t('Sentido')}<select id="inv-o"><option value="">${_t('Normal: 255 é a cor cheia')}</option><option value="1"${ch.inv?' selected':''}>${_t('Invertido: filtro CMY controlado em RGB')}</option></select></label>`:''}
  ${m.fine?'':`<label class="w">${_t('Zona')}<select id="zone-o"><option value="">${_t('Automática (')}${Z?_t('zona ')+Z:_t('geral')})</option><option value="0"${ch.zone===0?' selected':''}>${_t('Geral')}</option>${Array.from({length:top},(_,i)=>`<option value="${i+1}"${ch.zone===i+1?' selected':''}>${_t('Zona ')}${i+1}</option>`).join('')}</select></label>`}</div>
@@ -941,7 +947,7 @@ function gdtf(){
   r.forEach(x=>{if(x.from>end+1)gap(end+1);const k=slots&&!isRot(x.label)?slots.findIndex(q=>q.label===x.label)+1:0;
    sets+=`<ChannelSet Name="${esc(gn(x.label))}" DMXFrom="${x.from*sc}/${b}"${k?` WheelSlotIndex="${k}"`:''}/>`;end=Math.max(end,x.to)});
   if(r.length&&end<255)gap(end+1);
-  const hv=hiAuto(ch),half=ch.fn==='pan'||ch.fn==='tilt'?(+ch.deg||540)/2:0,ph=half?[-half,half]:ch.fn==='zoom'?[ch.za??10,ch.zb??50]:null,G=geo(D),fnm=esc(gn(ch.name));
+  const hv=hiAuto(ch),half=ch.fn==='pan'||ch.fn==='tilt'?(+ch.deg||540)/2:0,ph=half?(isRev(ch)?[half,-half]:[-half,half]):ch.fn==='zoom'?[ch.za??10,ch.zb??50]:null,G=geo(D),fnm=esc(gn(ch.name));
   if(virt.has(D?D.name:'')&&ADD.test(ch.fn))RL.push(`<Relation Name="${G} ${a}" Master="${G}_Dimmer" Follower="${G}_${a}.${a}.${fnm}" Type="Multiply"/>`);
   s+=`<DMXChannel DMXBreak="1" Offset="${i+1-b0}${two?','+(j+1-b0):''}"${hv!=null?` Highlight="${full(hv)}/${b}"`:''} Geometry="${G}"><LogicalChannel Attribute="${a}"><ChannelFunction Name="${fnm}" Attribute="${a}" DMXFrom="0/${b}" Default="${full(dv(ch))}/${b}"${ph?` PhysicalFrom="${ph[0]}" PhysicalTo="${ph[1]}"`:''}${m.w?` Wheel="${a}"`:''}>${sets}</ChannelFunction></LogicalChannel></DMXChannel>`;
  });
@@ -985,7 +991,7 @@ function parseGdtf(xml){
   const fi=fns.find(q=>A(q,'Name')===A(c,'InitialFunction').split('.').pop())||f;ch.def=val(A(fi,'Default'))??val(A(c,'Default'))??0;
   ch.loc=val(A(c,'Highlight'));
   if(fn==='zoom'&&A(f,'PhysicalTo')){ch.za=+A(f,'PhysicalFrom')||ch.za;ch.zb=+A(f,'PhysicalTo')||ch.zb}
-  if(ch.deg){const d=A(f,'PhysicalTo')-A(f,'PhysicalFrom');if(d)ch.deg=Math.abs(d)}
+  if(ch.deg){const d=A(f,'PhysicalTo')-A(f,'PhysicalFrom');if(d)ch.deg=Math.abs(d);if(d<0)ch.rev=1}
   const use=refs.map((e,i)=>({e,i})).filter(x=>A(x.e,'Geometry')===rt).map(x=>{const bs=[...x.e.querySelectorAll('Break')],q=bs.find(y=>A(y,'DMXBreak')===brk)||bs[0];return[(+A(q,'DMXOffset')||1)-1,Z[x.i]]});
   (use.length?use:[[0,refs.length?0:null]]).forEach(([o,zone])=>{if(Math.max(...off)+o>512)return;
    out[off[0]+o-1]={...clone(ch),zone};
@@ -1154,7 +1160,7 @@ function ma2(){
   const Z=L.z[i],D=Z?Q.of[Z]:null;if(D&&D.zones[0]!==Z)return;const b0=D?D.b:0,mk0=D?D.name:'',dup=dups[mk0]=dups[mk0]||{};
   const fn=ch.fn;let [a,f,p]=G2[fn];if(a==='FIXTUREGLOBALRESET'&&dup[a])[a,f,p]=G2.mac;
   const n=dup[a]=(dup[a]||0)+1,j=L.pr[i],two=j>=0,lo=v=>two?v*256:v,hi=v=>two?v*256+255:v,one=v=>two?(v===255?65535:v*256):v;
-  const cmy=/^(cc|cmg|cy)$/.test(fn),pt=fn==='pan'||fn==='tilt',half=(+ch.deg||540)/2,pct=v=>+(v/2.56).toFixed(3);
+  const cmy=/^(cc|cmg|cy)$/.test(fn),pt=fn==='pan'||fn==='tilt',half=(+ch.deg||540)/2*(isRev(ch)?-1:1),pct=v=>+(v/2.56).toFixed(3);
   const r=cont(ch);let wi=0,slots=[];
   if(M[fn].w){r.forEach(x=>{if(!isRot(x.label)&&!slots.some(q=>q.label===x.label))slots.push(x)});if(!slots.length)slots=[{label:'open'}];const wk=JSON.stringify([a,slots.map(x=>[x.label,x.color])]),wx=wl.findIndex(x=>x.wk===wk);wi=wx>=0?wx+1:wl.push({k:[a,f,p],slots,wk})}
   const num=k=>n>1&&k[1]===a&&/^(MACROS|MACRORATE|EFFECTMACROS|EFFECTMACRORATE)$/.test(a)?n:'';
@@ -1410,7 +1416,7 @@ function cleanFx(x){
  const rng=r=>{const o={from:int(r.from,0,255),to:int(r.to,0,255),label:txt(r.label,60)};if(o.from>o.to)bad('range');if(r.color!=null&&r.color!==''){if(!/^#[0-9a-f]{6}$/i.test(r.color))bad('colour');o.color=r.color}if(r.v)o.v=1;return o};
  const chn=c=>{if(typeof c?.fn!=='string'||!/^[a-zA-Z0-9]{1,7}$/.test(c.fn))bad('function');if(!Array.isArray(c.ranges)||c.ranges.length>256)bad('ranges');
   const o={name:txt(c.name,40),fn:c.fn,loc:opt(c.loc,v=>int(v,0,255)),def:opt(c.def,v=>int(v,0,255)),ranges:c.ranges.map(rng),zone:opt(c.zone,v=>int(v,0,512))};
-  if(c.deg!=null)o.deg=num(c.deg,1,1440);for(const k of['za','zb'])if(c[k]!=null)o[k]=num(c[k],0,360);for(const k of['inv','own','hi'])if(c[k])o[k]=1;return o};
+  if(c.deg!=null)o.deg=num(c.deg,1,1440);for(const k of['za','zb'])if(c[k]!=null)o[k]=num(c[k],0,360);for(const k of['inv','rev','own','hi'])if(c[k])o[k]=1;return o};
  const chs=a=>{if(!Array.isArray(a)||!a.length||a.length>512)bad('channels');return a.map(chn)};
  if(!x||typeof x!=='object')bad('fixture');
  const ms=x.modes;if(!Array.isArray(ms)||ms.length>40||ms.filter(m=>m===null).length!==1)bad('modes');
@@ -1838,7 +1844,7 @@ const unk=(ch,n)=>{ch.own=1;ch.q=_t('No original chama-se ')+n+_t('. Ficou como 
 // trata repetidos, zonas e valores normais, igual para todos os formatos
 function settle(out,zoned){
  const chs=Array.from(out,c=>c||make(_t('Sem função'),'oth')),cnt={},fineOf=c=>chs.find(x=>x._of===c);
- const down=c=>{const f=fineOf(c);if(f){f.fn='oth';f._of=null}c.q=_t('O aparelho tem mais do que um canal de ')+M[c.fn].l+_t('. Este ficou como macro, com as mesmas faixas.');c.own=1;c.fn=c.ranges.length?'mac':'macs';c.ranges.forEach(r=>delete r.color);delete c.deg;delete c.za;delete c.zb};
+ const down=c=>{const f=fineOf(c);if(f){f.fn='oth';f._of=null}c.q=_t('O aparelho tem mais do que um canal de ')+M[c.fn].l+_t('. Este ficou como macro, com as mesmas faixas.');c.own=1;c.fn=c.ranges.length?'mac':'macs';c.ranges.forEach(r=>delete r.color);delete c.deg;delete c.rev;delete c.za;delete c.zb};
  const main=c=>!M[c.fn].fine&&!M[c.fn].multi;
  if(zoned){const seen={},extra={};let top=Math.max(0,...chs.map(c=>c.zone||0));
   chs.forEach(c=>{if(!main(c))return;const z=c.zone||0,k=c.fn+'/'+z,n=seen[k]=(seen[k]||0)+1;if(n<2)return;
@@ -1924,7 +1930,9 @@ function parseMa2(xml){
   const S=spans(L);ch.ranges=S.r.length===1&&S.r[0].from===0&&S.r[0].to===255?[]:S.r;
   if(!kind){if(!ch.ranges.length)ch.fn='macs';unk(ch,nice)}else if(S.lost)ch.q=LOST;
   const ph=fs.flatMap(f=>[at(f,'physfrom'),at(f,'physto')]).filter(x=>x!=='').map(Number);
-  if(ch.deg&&ph.length){const d=Math.round(Math.max(...ph)-Math.min(...ph));if(d>0&&d<=1440)ch.deg=d}
+  if(ch.deg&&ph.length){const d=Math.round(Math.max(...ph)-Math.min(...ph));if(d>0&&d<=1440)ch.deg=d;
+   // o sentido é o da função com maior curso
+   const w=fs.map(f=>at(f,'physfrom')!==''&&at(f,'physto')!==''?at(f,'physto')-at(f,'physfrom'):0).reduce((p,x)=>Math.abs(x)>Math.abs(p)?x:p,0);if(w<0)ch.rev=1}
   if(ch.fn==='zoom'&&ph.length>1&&ph[0]>0&&ph[1]>0&&ph[0]<=180&&ph[1]<=180){ch.za=ph[0];ch.zb=ph[1]}
   if(at(c,'default')!=='')ch._d={v:+at(c,'default')/(ultra?65536:fine?256:1)};
   const h=at(c,'highlight_value');if(h!==''&&!ch.deg){ch._l={v:(cmy?100-h:+h)*2.56};ch.hi=1}
@@ -2047,6 +2055,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='inv-o'){edit('',()=>{const c=fx.ch[sel];c.inv=t.value?1:0;c.def=c.loc=null});tv=dv(fx.ch[sel]);drawBar()}
+ else if(t.id==='rev-o')edit('',()=>{const c=fx.ch[sel];if(t.value)c.rev=1;else delete c.rev})
  else if(t.id==='zone-o'){const v=t.value;edit('',()=>{fx.ch[sel].zone=v===''?null:+v})}
  else if(t.id==='cname'&&fx.ch[sel]?.fn==='oth'&&guess(t.value)!=='oth'){const v=t.value;setTimeout(()=>edit('',()=>{const z=fx.ch[sel].zone;fx.ch[sel]={...make(v),zone:z??null}}))}
  else if(t.id==='cfn'){const v=t.value;edit('',()=>{const c=fx.ch[sel],auto=c.name===_t('Novo canal')||Object.values(M).some(m=>m.l===c.name);fx.ch[sel]={...make(auto||/^(cyan|magenta|yellow)$/i.test(c.name)?M[v].l:c.name,v),zone:c.zone??null};if(RGF[c.fn]&&CMF[v])fx.ch[sel].inv=1});tv=dv(fx.ch[sel]);drawBar();$('cfn').focus()}
