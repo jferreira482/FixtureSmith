@@ -15,6 +15,25 @@
 - **Find and share personalities** in the Community tab, and save them for your console.
 - **Read a manual** from photos, scans or a PDF, in the Windows app and in the web app. It runs on your device, without sending anything online. A PDF with text is read straight from the file. Treat the result as a first draft and compare every channel with the manual.
 
+## Free and Pro
+
+**FixtureSmith Pro** is coming soon for Windows: **10 €, paid once**, no subscription, updates included. It is not on sale yet. It has a 5-day trial with everything unlocked.
+
+Today's free beta has everything listed above. When Pro comes out, a new free version 1.0 comes out too, and the features split like this:
+
+| | Free 1.0 | Pro |
+|---|:---:|:---:|
+| Create a fixture, with any number of modes and instances | ✓ | ✓ |
+| Convert a fixture between consoles | ✓ | ✓ |
+| Check for mistakes before you export | ✓ | ✓ |
+| Community personalities | ✓ | ✓ |
+| Save for every console at once | – | ✓ |
+| Read a manual from photos, scans or a PDF | – | ✓ |
+| Printable sheet for Vista 3 | – | ✓ |
+| Convert many fixtures at once: files, a folder or a ZIP | – | ✓ |
+
+The free version stays free and open source. Questions: spoonapps.live@gmail.com
+
 ## What has been tested
 
 This is a **beta**. Always try a personality with the real fixture before a show.
@@ -26,6 +45,8 @@ This is a **beta**. Always try a personality with the real fixture before a show
 | dot2 | `.xml` | Checked in dot2 onPC 1.9, not on a console with fixtures |
 | ChamSys MagicQ | `.gdtf` | Checked in MagicQ PC 1.9.7.3, not on a console with fixtures |
 | grandMA3 | `.gdtf` | Checked in grandMA3 onPC 2.5.1, not on a console with fixtures |
+
+**Known problem:** if pan or tilt is inverted in the original file, the direction is lost when you convert. Check it on the console, and invert it in Patch if needed. A fix is on the way.
 
 **Vista 3** (Jands, Chroma-Q): the app makes a printable sheet, not a file to import. Vista does not let other programs import channels, so you enter them by hand in Vista Fixture Editor.
 
@@ -83,7 +104,7 @@ powershell -ExecutionPolicy Bypass -File src\build.ps1
 
 ## Support
 
-FixtureSmith is free. If it saved you time on a load-in, you can [buy me a coffee on Ko-fi](https://ko-fi.com/Q8B72CLMP4).
+The free version of FixtureSmith stays free. If it saved you time on a load-in, you can [buy me a coffee on Ko-fi](https://ko-fi.com/Q8B72CLMP4).
 
 ## Licence
 
@@ -109,13 +130,34 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 - **Comunidade:** encontre personalidades de outros iluminadores e partilhe as suas. O envio é feito no GitHub e só aparece depois de aprovado. Partilhe só o que fez, nunca ficheiros das bibliotecas oficiais.
 - **Lê um manual** a partir de fotos, digitalizações ou PDF, na app de Windows e na app web. Corre no seu aparelho, sem enviar nada para a internet. Um PDF com texto é lido diretamente do ficheiro. É um ponto de partida: compare todos os canais com o manual.
 
+**Grátis e Pro**
+
+O **FixtureSmith Pro** está para breve, para Windows: **10 €, pagos uma só vez**, sem mensalidade e com as atualizações incluídas. Ainda não está à venda. Tem 5 dias para experimentar tudo.
+
+A beta gratuita de hoje faz tudo o que está na lista acima. Quando a Pro sair, sai também a versão gratuita 1.0, e as funções ficam divididas assim:
+
+| | Grátis 1.0 | Pro |
+|---|:---:|:---:|
+| Criar um aparelho, com os modos e as instâncias que precisar | ✓ | ✓ |
+| Converter um aparelho entre consolas | ✓ | ✓ |
+| Avisar dos erros antes de exportar | ✓ | ✓ |
+| Personalidades da Comunidade | ✓ | ✓ |
+| Guardar para todas as consolas de uma vez | – | ✓ |
+| Ler um manual a partir de fotos, digitalizações ou PDF | – | ✓ |
+| Folha para a Vista 3 | – | ✓ |
+| Converter vários aparelhos de uma vez: ficheiros, uma pasta ou um ZIP | – | ✓ |
+
+A versão gratuita continua gratuita e de código aberto. Dúvidas: spoonapps.live@gmail.com
+
 **Instalar:** descarregue o `FixtureSmith.exe` em [Releases](../../releases/latest) e abra-o. Não precisa de instalação. Como o ficheiro não está assinado, o Windows pode mostrar um aviso.
 
 **Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo o que a app de Windows faz. Para ler manuais, da primeira vez descarrega o leitor de texto (cerca de 9 MB). [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
 
 **É uma versão beta.** Só a Avolites Titan foi usada numa consola com aparelhos reais. O grandMA2, a dot2, o grandMA3 e o MagicQ foram verificados no software para PC. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
 
-O FixtureSmith é gratuito. Se lhe poupou tempo numa montagem, pode [pagar-me um café no Ko-fi](https://ko-fi.com/Q8B72CLMP4).
+**Problema conhecido:** se o pan ou o tilt estiver invertido no ficheiro original, o sentido perde-se ao converter. Confirme-o na consola e, se for preciso, inverta-o no Patch. A correção está a caminho.
+
+A versão gratuita do FixtureSmith continua gratuita. Se lhe poupou tempo numa montagem, pode [pagar-me um café no Ko-fi](https://ko-fi.com/Q8B72CLMP4).
 
 Software livre com licença [GPL-3.0](LICENSE), sem garantia e sem ligação às marcas das consolas.
 
