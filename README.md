@@ -118,3 +118,7 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 O FixtureSmith é gratuito. Se lhe poupou tempo numa montagem, pode [pagar-me um café no Ko-fi](https://ko-fi.com/Q8B72CLMP4).
 
 Software livre com licença [GPL-3.0](LICENSE), sem garantia e sem ligação às marcas das consolas.
+
+---
+
+Made by [Spoon Apps](https://ko-fi.com/spoonapps). Questions / Dúvidas: spoonapps.live@gmail.com
