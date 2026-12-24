@@ -18,7 +18,7 @@ body:
     attributes:
       label: Tested with the real fixture on / Testado com o aparelho real em
       multiple: true
-      options: [Not tested yet / Ainda não testado, Avolites Titan, grandMA2, grandMA3, ChamSys MagicQ]
+      options: [Not tested yet / Ainda não testado, Avolites Titan, grandMA2, dot2, grandMA3, ChamSys MagicQ]
     validations: { required: true }
   - type: textarea
     id: notes

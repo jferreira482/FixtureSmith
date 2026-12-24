@@ -7,7 +7,7 @@ body:
     id: console
     attributes:
       label: Console / Consola
-      options: [Avolites Titan, grandMA2, grandMA3, ChamSys MagicQ]
+      options: [Avolites Titan, grandMA2, dot2, grandMA3, ChamSys MagicQ]
     validations: { required: true }
   - type: input
     id: version
