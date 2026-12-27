@@ -21,4 +21,4 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" FixtureSmith.exe --title "FixtureSmith ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" FixtureSmith.exe --title "FixtureSmith ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md --verify-tag $([[ "$GITHUB_REF_NAME" == *-beta ]] && echo --prerelease)
