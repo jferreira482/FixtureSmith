@@ -17,7 +17,7 @@
 
 ## Free and Pro
 
-**[FixtureSmith Pro](https://ko-fi.com/spoonapps)** is for Windows: **10 €, paid once**, no subscription, updates included. It has a 5-day trial with everything unlocked. It is a separate program with its own licence.
+**[FixtureSmith Pro](https://ko-fi.com/spoonapps/shop)** is for Windows: **10 €, paid once**, no subscription, updates included. It has a 5-day trial with everything unlocked. It is a separate program with its own licence.
 
 | | Free | Pro |
 |---|:---:|:---:|
@@ -127,7 +127,7 @@ Cria e converte personalidades de aparelhos de iluminação para **Avolites Tita
 
 **Grátis e Pro**
 
-O **[FixtureSmith Pro](https://ko-fi.com/spoonapps)** é para Windows: **10 €, pagos uma só vez**, sem mensalidade e com as atualizações incluídas. Tem 5 dias para experimentar tudo. É um programa à parte, com licença própria.
+O **[FixtureSmith Pro](https://ko-fi.com/spoonapps/shop)** é para Windows: **10 €, pagos uma só vez**, sem mensalidade e com as atualizações incluídas. Tem 5 dias para experimentar tudo. É um programa à parte, com licença própria.
 
 | | Grátis | Pro |
 |---|:---:|:---:|
