@@ -39,11 +39,13 @@ Always try a personality with the real fixture before a show.
 
 | Console | File | Status |
 |---|---|---|
-| Avolites Titan | `.d4` | Earlier versions used on a real console with real fixtures. 1.8.1 not yet |
-| grandMA2 | `.xml` | Checked in grandMA2 onPC, not on a console with fixtures |
+| Avolites Titan | `.d4` | Used on a real Tiger Touch with real fixtures. With the current version (made with Pro 2.1.1), so far one 8-channel LED fixture |
+| grandMA2 | `.xml` | Used on a real console with two real moving lights, a spot and a wash. See the known problem below |
 | dot2 | `.xml` | Checked in dot2 onPC 1.9, not on a console with fixtures |
 | ChamSys MagicQ | `.gdtf` | Checked in MagicQ PC 1.9.7.3, not on a console with fixtures |
 | grandMA3 | `.gdtf` | Checked in grandMA3 onPC 2.5.1, not on a console with fixtures |
+
+**Known problem in 1.8.1 (grandMA2 and dot2):** if the open shutter of a fixture starts partway through its channel, the light can strobe when you press Highlight. Leave Highlight off for that fixture.
 
 **Vista 3** (Jands, Chroma-Q): Pro makes a printable sheet, not a file to import. Vista does not let other programs import channels, so you enter them by hand in Vista Fixture Editor.
 
@@ -147,7 +149,7 @@ A versão gratuita continua gratuita e de código aberto. Dúvidas: spoonapps.li
 
 **Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo o que a app gratuita de Windows faz. [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
 
-**O que foi testado.** Só a Avolites Titan foi usada numa consola com aparelhos reais, com versões anteriores. A 1.8.1 ainda não foi testada numa consola. O grandMA2, a dot2, o grandMA3 e o MagicQ foram verificados no software para PC. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
+**O que foi testado.** A Avolites Titan foi usada numa Tiger Touch com aparelhos reais; com a versão atual (feito com a Pro 2.1.1), até agora só um aparelho LED de 8 canais. A grandMA2 foi usada numa consola real com dois aparelhos móveis reais, um spot e um wash. A dot2, o grandMA3 e o MagicQ só foram verificados no software para PC. **Problema conhecido na 1.8.1 (grandMA2 e dot2):** se o shutter aberto do aparelho começar a meio do canal, a luz pode piscar quando carrega em Highlight. Nesse aparelho, deixe o Highlight desligado. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
 
 A versão gratuita do FixtureSmith continua gratuita. Se lhe poupou tempo numa montagem, pode [pagar-me um café no Ko-fi](https://ko-fi.com/Q8B72CLMP4).
 
