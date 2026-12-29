@@ -1107,7 +1107,7 @@ function edit(key,fn){
  lastKey=key;lastT=t;next=[];fn();key?soft():draw();
 }
 function travel(a,b){if(!a.length)return;b.push(pkFx());fx=unFx(a.pop());lastKey='';draw()}
-const ED='Free',EDN='Free 1.8.1';
+const ED='Free',EDN='Free 1.8.2';
 /* ---------- guardar em segurança (igual na Free e na Pro) ----------
    IndexedDB "fixturesmith": lib = biblioteca, work = trabalho aberto de cada janela, bad = registos estragados,
    safe = o que havia antes de repor uma cópia, meta = notas. Os dados das versões antigas (localStorage) só se leem: nunca se apagam nem mudam. */
@@ -1748,7 +1748,7 @@ function ma2(){
   const Z=L.z[i],D=Z?Q.of[Z]:null;if(D&&D.zones[0]!==Z)return;const b0=D?D.b:0,mk0=D?D.name:'',dup=dups[mk0]=dups[mk0]||{};
   const fn=ch.fn;let [a,f,p]=G2[fn];if(a==='FIXTUREGLOBALRESET'&&dup[a])[a,f,p]=G2.mac;
   const n=dup[a]=(dup[a]||0)+1,j=L.pr[i],two=j>=0,lo=v=>two?v*256:v,hi=v=>two?v*256+255:v,one=v=>two?(v===255?65535:v*256):v;
-  const cmy=/^(cc|cmg|cy)$/.test(fn),pt=fn==='pan'||fn==='tilt',half=(+ch.deg||540)/2*(isRev(ch)?-1:1),pct=v=>+(v/2.56).toFixed(3);
+  const cmy=/^(cc|cmg|cy)$/.test(fn),pt=fn==='pan'||fn==='tilt',half=(+ch.deg||540)/2*(isRev(ch)?-1:1),pct=v=>+(v/2.56).toFixed(3),pctH=v=>v<1?0:+((v/2.55+(v+1)/2.56)/2).toFixed(4); // Highlight: a meio do degrau, nunca na fronteira (numa grandMA2 real, 98,438 deu 251 em vez de 252)
   const r=cont(ch);let wi=0,slots=[];
   if(M[fn].w){r.forEach(x=>{if(!isRot(x.label)&&!slots.some(q=>q.label===x.label))slots.push(x)});if(!slots.length)slots=[{label:'open'}];const wk=JSON.stringify([a,slots.map(x=>[x.label,x.color])]),wx=wl.findIndex(x=>x.wk===wk);wi=wx>=0?wx+1:wl.push({k:[a,f,p],slots,wk})}
   const num=k=>n>1&&k[1]===a&&/^(MACROS|MACRORATE|EFFECTMACROS|EFFECTMACRORATE)$/.test(a)?n:'';
@@ -1770,7 +1770,7 @@ function ma2(){
     +g.r.map(x=>{const l=gn(x.label),c=used[l]=(used[l]||0)+1,k=q.wheel?slots.findIndex(y=>y.label===x.label):-1;
      return set(c>1?l+' ('+c+')':l,lo(x.from),hi(x.to),k>=0?' slot_index="'+k+'" slot_from="0" slot_to="0"':q.idx?' slot_from="'+idx+'" slot_to="'+idx+++'"':'')}).join('')+'</ChannelFunction>';
   });
-  const lh=hiAuto(ch),hv=lh==null?null:cmy?100-(lh===255?100:pct(lh)):lh===255?100:pct(lh),df=dv(ch);
+  const lh=hiAuto(ch),hv=lh==null?null:cmy?+(100-(lh===255?100:pctH(lh))).toFixed(4):lh===255?100:pctH(lh),df=dv(ch);
   mod[mk0]=(mod[mk0]||'')+'<ChannelType attribute="'+a+(n>1?n:'')+'" feature="'+f+'" preset="'+p+'" coarse="'+(i+1-b0)+'"'+(two?' fine="'+(j+1-b0)+'"':'')+(df||defAuto(ch)?' default="'+one(df)+'"':'')+(hv!=null&&!pt?' highlight_value="'+hv+'"':'')+(M[fn].w?' snap="true"':'')+'>'+body+'</ChannelType>';
  });
  // cores sem dimmer próprio: um dimmer virtual, sem canal DMX
@@ -2263,7 +2263,7 @@ function parseMa2(xml){
    const w=fs.map(f=>at(f,'physfrom')!==''&&at(f,'physto')!==''?at(f,'physto')-at(f,'physfrom'):0).reduce((p,x)=>Math.abs(x)>Math.abs(p)?x:p,0);if(w<0)ch.rev=1}
   if(ch.fn==='zoom'&&ph.length>1&&ph[0]>0&&ph[1]>0&&ph[0]<=180&&ph[1]<=180){ch.za=ph[0];ch.zb=ph[1]}
   if(at(c,'default')!=='')ch._d={v:+at(c,'default')/(ultra?65536:fine?256:1)};else ch._nd=1;
-  const h=at(c,'highlight_value');if(h!==''&&!ch.deg){ch._l={v:(cmy?100-h:+h)*2.56};ch.hi=1}
+  const h=at(c,'highlight_value');if(h!==''&&!ch.deg){const p=+(cmy?100-h:+h).toFixed(4),k=Math.round(p*2.56);ch._l={v:Math.min(255,p===+(k/2.56).toFixed(3)?k:Math.round(p*2.55))};ch.hi=1} // até à 1.8.1 a app escrevia v/2,56
   return{ch,off:[at(c,'coarse'),at(c,'fine'),at(c,'ultra')].map(Number).filter(x=>x>0)}};
  const inst=kids(kids(T,'Instances')[0],'Instance').map((e,i)=>({i,m:+at(e,'module_index')||0,p:+at(e,'patch')||1,up:at(e,'parent_instance')}));
  if(!inst.length)mods.forEach((_,i)=>inst.push({i,m:i,p:1,up:''}));

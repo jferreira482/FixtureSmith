@@ -11,7 +11,7 @@ using System.Threading;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("FixtureSmith")]
 [assembly: AssemblyProduct("FixtureSmith")]
-[assembly: AssemblyVersion("1.8.1.0")]
+[assembly: AssemblyVersion("1.8.2.0")]
 static class App {
   static string key; static int open; static long last;
   [STAThread] static void Main(string[] args) {
