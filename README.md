@@ -40,7 +40,7 @@ Always try a personality with the real fixture before a show.
 | Console | File | Status |
 |---|---|---|
 | Avolites Titan | `.d4` | Used on a real Tiger Touch with real fixtures. With versions 1.8.1 and 2.1.1, so far one 8-channel LED fixture |
-| grandMA2 | `.xml` | Used on a real console with two real moving lights, a spot and a wash |
+| grandMA2 | `.xml` | Used on a real console with five real fixtures: a spot, a beam, a wash, an LED strobe and an LED par |
 | dot2 | `.xml` | Checked in dot2 onPC 1.9, not on a console with fixtures |
 | ChamSys MagicQ | `.gdtf` | Checked in MagicQ PC 1.9.7.3, not on a console with fixtures |
 | grandMA3 | `.gdtf` | Checked in grandMA3 onPC 2.5.1, not on a console with fixtures |
@@ -149,7 +149,7 @@ A versão gratuita continua gratuita e de código aberto. Dúvidas: spoonapps.li
 
 **Mac, Android, iPhone e iPad:** abra a [app no navegador](https://jferreira482.github.io/FixtureSmith/app/) e instale-a. Funciona sem internet e faz tudo o que a app gratuita de Windows faz. [Como instalar](https://jferreira482.github.io/FixtureSmith/#install).
 
-**O que foi testado.** A Avolites Titan foi usada numa Tiger Touch com aparelhos reais; com as versões 1.8.1 e 2.1.1, até agora só um aparelho LED de 8 canais. A grandMA2 foi usada numa consola real com dois aparelhos móveis reais, um spot e um wash. A dot2, o grandMA3 e o MagicQ só foram verificados no software para PC. **Corrigido na 1.8.2 (grandMA2 e dot2):** ficheiros guardados com a 1.8.1 ou anterior podem fazer a luz piscar quando carrega em Highlight. Para corrigir um ficheiro, abra-o na 1.8.2 e guarde-o outra vez. Confirmado numa grandMA2 real com um spot real. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
+**O que foi testado.** A Avolites Titan foi usada numa Tiger Touch com aparelhos reais; com as versões 1.8.1 e 2.1.1, até agora só um aparelho LED de 8 canais. A grandMA2 foi usada numa consola real com cinco aparelhos reais: um spot, um beam, um wash, um strobe LED e um par LED. A dot2, o grandMA3 e o MagicQ só foram verificados no software para PC. **Corrigido na 1.8.2 (grandMA2 e dot2):** ficheiros guardados com a 1.8.1 ou anterior podem fazer a luz piscar quando carrega em Highlight. Para corrigir um ficheiro, abra-o na 1.8.2 e guarde-o outra vez. Confirmado numa grandMA2 real com um spot real. Teste sempre com o aparelho real antes de um espetáculo e [conte como correu](../../issues/new/choose).
 
 A versão gratuita do FixtureSmith continua gratuita. Se lhe poupou tempo numa montagem, pode [pagar-me um café no Ko-fi](https://ko-fi.com/Q8B72CLMP4).
 
